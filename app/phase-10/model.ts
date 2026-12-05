@@ -36,9 +36,13 @@ export function finalists(game: Game): number[] {
 	return players.flatMap((player, index) => player.completed === 10 && player.score === lowest ? [index] : []);
 }
 
-export function nextGameStarter(game: Game): number {
+export function gameWinner(game: Game): number | null {
 	const finishers = finalists(game);
-	const winner = game.tieWinner ?? (finishers.length === 1 ? finishers[0] : null);
+	return game.tieWinner ?? (finishers.length === 1 ? finishers[0] : null);
+}
+
+export function nextGameStarter(game: Game): number {
+	const winner = gameWinner(game);
 	return game.names.length === 2 && winner !== null ? 1 - winner : 0;
 }
 
