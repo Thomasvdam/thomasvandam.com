@@ -213,3 +213,9 @@
 @media (prefers-reduced-motion: reduce) {
 	.shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.statsHeader { padding-top: 16px; }
+.statsLink { display: inline-flex; align-items: center; min-height: 32px; color: var(--soft); font-size: 12px; font-weight: 500; letter-spacing: normal; text-decoration: underline; text-underline-offset: 3px; }
+.statsLink:hover { color: #fff; }
+.statsTable caption { text-align: left; padding: 12px; color: var(--soft); }
+.statsTable thead th { color: #fff; font-weight: 800; }

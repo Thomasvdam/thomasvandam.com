@@ -1,23 +1,25 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Check, ChevronDown, Flag, Minus, Plus, RotateCcw, Trophy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PHASES, finalists, newGame, nextGameStarter, parseGame, saveRound, standings, undoRound, type Game } from "./model";
+import { PHASES, finalists, gameWinner, newGame, nextGameStarter, saveRound, standings, undoRound, type Game } from "./model";
+import { readTable, updateTable, writeTable } from "./history";
 import styles from "./tracker.module.css";
 
-const STORAGE_KEY = "phase-10-game-v1";
 const VALUES = [{ points: 5, label: "1–9" }, { points: 10, label: "10–12" }, { points: 15, label: "Skip" }, { points: 25, label: "Wild" }];
 
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
-function restoreGame(): { game: Game | null; notice: string } {
+function restoreTable() {
 	try {
-		const saved = localStorage.getItem(STORAGE_KEY);
-		return { game: saved ? parseGame(saved) : null, notice: "" };
-	} catch { return { game: null, notice: "Your saved game couldn’t be loaded. Start a new game below." }; }
+		return { table: readTable(localStorage), notice: "" };
+	} catch {
+		return { table: readTable({ getItem: () => null }), notice: "Your saved game couldn’t be loaded. Start a new game below." };
+	}
 }
 
 export function PhaseTracker() {
@@ -26,8 +28,9 @@ export function PhaseTracker() {
 }
 
 function Tracker() {
-	const [initial] = useState(restoreGame);
-	const [game, setGameState] = useState<Game | null>(initial.game);
+	const [initial] = useState(restoreTable);
+	const [table, setTable] = useState(initial.table);
+	const game = table.game;
 	const [names, setNames] = useState(["", ""]);
 	const [firstStarter, setFirstStarter] = useState(0);
 	const [scoring, setScoring] = useState(false);
@@ -40,10 +43,10 @@ function Tracker() {
 	const roundHeading = useRef<HTMLHeadingElement>(null);
 
 	function setGame(next: Game | null) {
-		setGameState(next);
+		const updated = updateTable(table, next);
+		setTable(updated);
 		try {
-			if (next) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-			else localStorage.removeItem(STORAGE_KEY);
+			writeTable(localStorage, updated);
 			setStorageNotice("");
 		} catch { setStorageNotice("This browser couldn’t save the game. Keep this tab open to keep your scores."); }
 	}
@@ -74,7 +77,7 @@ function Tracker() {
 
 	const players = game ? standings(game) : [];
 	const finishers = game ? finalists(game) : [];
-	const winner = game?.tieWinner ?? (finishers.length === 1 ? finishers[0] : null);
+	const winner = game ? gameWinner(game) : null;
 	const starter = game ? (game.firstStarter + game.rounds.length) % game.names.length : 0;
 
 	function updateEntry(index: number, patch: Partial<Game["draft"][number]>) {
@@ -157,7 +160,7 @@ function Tracker() {
 				{storageNotice && <p role="alert" className={styles.error}>{storageNotice}</p>}
 				<p role="status" className={styles.notice}>{notice}</p>
 				<details className={styles.reference}><summary>Rules <ChevronDown size={18} /></summary><div className={styles.rules}><p>Complete your phase to move on next round. Didn’t make it? Try the same phase again. Points come from cards left in your hand.</p><div className={styles.scoringGuide}>{VALUES.map(value => <span key={value.points}>{value.label}<b>{value.points} pts</b></span>)}</div><ol>{PHASES.map((phase, i) => <li key={phase}><span>{i + 1}</span>{phase}</li>)}</ol><p>The first to finish phase 10 wins. If several finish in the same round, lowest total score wins. Equal scores? Those players replay phase 10; first out wins.</p><a href="https://service.mattel.com/instruction_sheets/w6792-0920.pdf" target="_blank" rel="noreferrer">Mattel’s full rules ↗</a></div></details>
-				<footer className={styles.footer}><span>Unofficial Phase 10 companion</span></footer>
+				<footer className={styles.footer}><span>Unofficial Phase 10 companion</span><Link className={styles.statsLink} href="/phase-10/stats">Two-player stats</Link></footer>
 			</div>
 		</div>
 	);
