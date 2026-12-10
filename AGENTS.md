@@ -34,18 +34,6 @@ git diff --check
 
 `./scripts/check` runs lint, all Bun tests (`bun run test`), the production build, and diff checks. For Right on Track renderer or audio changes, also run `bun run test:browser` and open its printed URL once in the shared browser; the suite runs automatically and saves assertions/screenshots. See [the testing guide](docs/right-on-track-testing.md). Manually verify behavior not covered by automation, including input wiring and subjective visual/audio quality. Do not treat a successful build as proof of client-side behavior.
 
-## Conversation workflow
-
-This repository uses the personal [`conversation-workflow` skill](https://github.com/Thomasvdam/codex-workflow)
-and `~/.local/bin/codex-workflow`. Project validation remains `./scripts/check`.
-
-The primary agent orchestrates each implementation task and remains responsible
-for the task branch, hook installation, commits, validation, and delivery. When
-delegation is requested or useful, it assigns bounded implementation or
-investigation scopes to subagents. Delegated agents preserve unrelated work and
-do not run competing branch, commit, push, hook, or pull-request lifecycle
-operations.
-
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
