@@ -16,7 +16,9 @@ Use the `@/` alias for imports from the repository root.
 
 - Preserve the Server Component default. Add `'use client'` only for hooks, browser APIs, or event handlers.
 - Reuse theme variables and existing responsive Tailwind patterns. The root layout forces dark mode.
-- Follow the formatting already present in the file you touch; the repository does not currently enforce a separate formatter.
+- Use `bun run format` to format JavaScript, TypeScript, CSS, and other supported
+  files with Bun's formatter. Follow the formatting already present in the file
+  you touch.
 - Keep unrelated playground routes independent unless a shared primitive genuinely belongs in `components/` or `lib/`.
 - This is a personal site. Keep UI copy to useful labels and necessary feedback. Avoid marketing taglines, feature triplets, decorative microcopy, and instructions for obvious controls.
 
@@ -27,12 +29,21 @@ Run commands from the repository root:
 ```sh
 bun install
 bun run dev
+bun run format
+bun run typecheck
 bun run lint
 bun run build
 git diff --check
 ```
 
-`./scripts/check` runs lint, all Bun tests (`bun run test`), the production build, and diff checks. For Right on Track renderer or audio changes, also run `bun run test:browser` and open its printed URL once in the shared browser; the suite runs automatically and saves assertions/screenshots. See [the testing guide](docs/right-on-track-testing.md). Manually verify behavior not covered by automation, including input wiring and subjective visual/audio quality. Do not treat a successful build as proof of client-side behavior.
+`bun run build` runs Bun's type checker before the production build. `./scripts/check`
+runs lint, all Bun tests (`bun run test`), the production build, and diff checks.
+For Right on Track renderer or audio changes, also run `bun run test:browser` and
+open its printed URL once in the shared browser; the suite runs automatically and
+saves assertions/screenshots. See [the testing guide](docs/right-on-track-testing.md).
+Manually verify behavior not covered by automation, including input wiring and
+subjective visual/audio quality. Do not treat a successful build as proof of
+client-side behavior.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

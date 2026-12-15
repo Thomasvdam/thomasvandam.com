@@ -8,10 +8,11 @@ browser clock patches and screenshots.
 ## Fast checks and production validation
 
 `bun run test` runs all Bun tests in `app`, including the railway and patch puzzle.
-`./scripts/check` runs installation, lint, those tests, production build, and diff
-checks. Publication runs this command automatically. Use focused tests while editing
-and let publication perform the final full check; repeat a full check only after a
-change or failure that warrants it. Do not cache validation across changed sources.
+`./scripts/check` runs installation, lint, those tests, and a production build. The
+build starts with Bun type checking. Publication runs this command automatically.
+Use focused tests while editing and let publication perform the final full check;
+repeat a full check only after a change or failure that warrants it. Do not cache
+validation across changed sources.
 
 ## Real browser checks
 

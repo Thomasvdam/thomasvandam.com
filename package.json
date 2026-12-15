@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "bun run typecheck && next build",
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "bun fmt",
+    "typecheck": "bun check",
     "icons": "node tools/generate-icons.mjs",
-    "tsc7": "node ./node_modules/typescript-7/bin/tsc --noEmit",
     "test": "bun test app",
     "test:browser": "bun tools/test-right-on-track.mjs"
   },
@@ -46,7 +47,6 @@
     "postcss": "8.5.34",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
-    "typescript-7": "npm:typescript@7.0.2"
+    "typescript": "6.0.3"
   }
 }

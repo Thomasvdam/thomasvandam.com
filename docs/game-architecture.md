@@ -47,8 +47,9 @@ mesh regression compares every position and normal against the original
 per-vertex calculation, and checks that stationary frames skip uploads while
 route changes invalidate the cache.
 
-Publication runs `./scripts/check` for lint, all Bun tests, the production build
-and diff checks. Railway rendering/audio changes additionally require the real
-browser suite described in [Right on Track testing](right-on-track-testing.md).
+Publication runs `./scripts/check` for lint, all Bun tests, a production build
+(which starts with Bun type checking), and diff checks. Railway rendering/audio
+changes additionally require the real browser suite described in [Right on Track
+testing](right-on-track-testing.md).
 Verify both real games' controls and lifecycle in the browser; renderer fixtures
 do not cover React input wiring.
