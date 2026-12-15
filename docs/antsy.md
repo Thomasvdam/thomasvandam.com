@@ -110,8 +110,8 @@ decomposition, physical bridge crossings and nest deliveries, local discovery,
 object movement, habitat-gated founding, pollination, snapshot immutability,
 save round trips, malformed-save rejection, exact simulation continuation, physical excavation, soil relays, completed bypasses,
 and useful nest growth from small founding networks.
-`./scripts/check` runs repository lint, all Bun tests, production build, and diff
-checks.
+`./scripts/check` runs repository lint, all Bun tests, a production build (which
+starts with Bun type checking), and diff checks.
 
 Manual browser checks should cover construction and pan/zoom input, coordinate
 controls, nest transfers, overlays, local save/reload, import failures, export,
