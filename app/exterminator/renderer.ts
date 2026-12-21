@@ -24,7 +24,7 @@ import { cameraFor, type Camera } from "./camera";
 import { clamp } from "./math";
 import { FIELD, FLAME_HALF_ANGLE, SPAWN_WARNING_TIME, upgradeLevels, type Game } from "./game";
 import { bugRig, speciesPose, BUG_RIG, bugPose, MECH_RIG, mechPose, spawnAppearance } from "./animation";
-import { bugSkin, mechSkin, SPRITE_PARTS, type SpritePart } from "./sprite-parts";
+import { bugSkin, mechSkin, type SpritePart } from "./sprite-parts";
 
 const BASE_MODES = new Set<Game["mode"]>(["ready", "base", "workshop", "weapons", "shop"]);
 export type Sprites = Record<SpritePart, CanvasImageSource>;

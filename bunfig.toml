@@ -7,3 +7,132 @@ minimumReleaseAgeExcludes = []
 [install.security]
 # Socket scans packages during Bun installs. It runs in free mode without a token.
 scanner = "@socketsecurity/bun-security-scanner"
+
+[lint]
+ignorePatterns = [
+  "node_modules/**", "test-results/**", ".next/**", "out/**", "dist/**", "build/**",
+  "*.d.ts", "*.config.js", "*.config.mjs", "*.config.ts",
+]
+
+[lint.rules]
+# Start from the site's rules instead of layering them over Bun's defaults.
+"eslint/*" = "off"
+"typescript/*" = "off"
+"bun:test/*" = "off"
+"react-hooks/rules-of-hooks" = "off"
+"react-hooks/exhaustive-deps" = "off"
+"react/jsx-uses-react" = "off"
+
+# JavaScript recommended rules
+"constructor-super" = "error"
+"for-direction" = "error"
+"getter-return" = "error"
+"no-async-promise-executor" = "error"
+"no-case-declarations" = "error"
+"no-class-assign" = "error"
+"no-compare-neg-zero" = "error"
+"no-cond-assign" = "error"
+"no-const-assign" = "error"
+"no-constant-binary-expression" = ["error", { allowLiteralToggle = false }]
+"no-constant-condition" = "error"
+"no-control-regex" = "error"
+"no-debugger" = "error"
+"no-delete-var" = "error"
+"no-dupe-args" = "error"
+"no-dupe-class-members" = "error"
+"no-dupe-else-if" = "error"
+"no-dupe-keys" = "error"
+"no-duplicate-case" = "error"
+"no-empty" = "error"
+"no-empty-character-class" = "error"
+"no-empty-pattern" = ["error", { allowObjectPatternsAsParameters = false }]
+"no-empty-static-block" = "error"
+"no-ex-assign" = "error"
+"no-extra-boolean-cast" = "error"
+"no-fallthrough" = "error"
+"no-func-assign" = "error"
+"no-global-assign" = "error"
+"no-import-assign" = "error"
+"no-invalid-regexp" = "error"
+"no-irregular-whitespace" = ["error", { skipComments = false, skipTemplates = false, skipJSXText = false, skipRegExps = false }]
+"no-loss-of-precision" = ["error", { ignoreDecimals = false }]
+"no-misleading-character-class" = "error"
+"no-new-native-nonconstructor" = "error"
+"no-nonoctal-decimal-escape" = "error"
+"no-obj-calls" = "error"
+"no-octal" = "error"
+"no-prototype-builtins" = "error"
+"no-redeclare" = "error"
+"no-regex-spaces" = "error"
+"no-self-assign" = "error"
+"no-setter-return" = "error"
+"no-shadow-restricted-names" = "error"
+"no-sparse-arrays" = "error"
+"no-this-before-super" = "error"
+"no-unassigned-vars" = "error"
+"no-undef" = "error"
+"no-unexpected-multiline" = "error"
+"no-unreachable" = "error"
+"no-unsafe-finally" = "error"
+"no-unsafe-negation" = "error"
+"no-unsafe-optional-chaining" = "error"
+"no-unused-labels" = "error"
+"no-unused-private-class-members" = "error"
+# Match no identifiers to disable Bun's default underscore exemptions for modules.
+"no-unused-vars" = ["error", { argsIgnorePattern = "^$", varsIgnorePattern = "^$", caughtErrorsIgnorePattern = "^$", destructuredArrayIgnorePattern = "^$", ignoreRestSiblings = false }]
+"no-useless-assignment" = "error"
+"no-useless-backreference" = "error"
+"no-useless-catch" = "error"
+"no-useless-escape" = "error"
+"no-with" = "error"
+"preserve-caught-error" = "error"
+"require-yield" = "error"
+"use-isnan" = "error"
+"valid-typeof" = "error"
+
+[[lint.overrides]]
+files = ["**/*.{js,jsx,ts,tsx}"]
+
+[lint.overrides.rules]
+# TypeScript checks undefined names and the TypeScript rule handles unused variables.
+"no-undef" = "off"
+"no-unused-vars" = "off"
+"typescript/no-unused-vars" = ["warn", { argsIgnorePattern = "^_", varsIgnorePattern = "^_", caughtErrorsIgnorePattern = "^_", ignoreRestSiblings = false, destructuredArrayIgnorePattern = "^$" }]
+"typescript/no-explicit-any" = "warn"
+
+"react/display-name" = "error"
+"react/jsx-key" = ["error", { checkArraysOutsideJSX = true }]
+"react/jsx-no-comment-textnodes" = "error"
+"react/jsx-no-duplicate-props" = "error"
+"react/jsx-no-target-blank" = "error"
+"react/jsx-no-undef" = "error"
+"react/jsx-uses-react" = "error"
+"react/jsx-uses-vars" = "error"
+"react/no-children-prop" = "error"
+"react/no-danger-with-children" = "error"
+"react/no-deprecated" = "error"
+"react/no-direct-mutation-state" = "error"
+"react/no-find-dom-node" = "error"
+"react/no-is-mounted" = "error"
+"react/no-render-return-value" = "error"
+"react/no-string-refs" = "error"
+"react/no-unescaped-entities" = "error"
+"react/no-unknown-property" = "error"
+"react/require-render-return" = "error"
+
+"react-hooks/rules-of-hooks" = "error"
+"react-hooks/exhaustive-deps" = "warn"
+"react-hooks/static-components" = "error"
+"react-hooks/use-memo" = "error"
+"react-hooks/preserve-manual-memoization" = "error"
+"react-hooks/incompatible-library" = "warn"
+"react-hooks/immutability" = "error"
+"react-hooks/globals" = "error"
+"react-hooks/refs" = "error"
+"react-hooks/set-state-in-effect" = "error"
+"react-hooks/error-boundaries" = "error"
+"react-hooks/purity" = "error"
+"react-hooks/set-state-in-render" = "error"
+"react-hooks/unsupported-syntax" = "warn"
+"react-hooks/config" = "error"
+"react-hooks/gating" = "error"
