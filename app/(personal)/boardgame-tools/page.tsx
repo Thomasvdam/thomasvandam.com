@@ -6,7 +6,7 @@ import { DungeonHero } from "@/app/munchkin/dungeon-hero";
 
 export const metadata: Metadata = {
 	title: "Boardgame tools — Thomas van Dam",
-	description: "Board game tools for Letters from Whitechapel, Phase 10, Munchkin, and 1000 bommen & granaten.",
+	description: "Board game tools for Letters from Whitechapel, Phase 10, Munchkin, 1000 bommen & granaten, and Quickstop.",
 };
 
 export default function BoardgameTools() {
@@ -41,6 +41,13 @@ export default function BoardgameTools() {
 				<article>
 					<Link href="/1000-bommen-en-granaten" prefetch={false} className={`${styles.cover} ${styles.bommen} ${pirateDisplay.variable}`}>
 						<h3>1000 bommen<br />&amp; granaten!</h3>
+						<div className={styles.coverBottom}><span>Scorekeeper</span><span aria-hidden="true">↗</span></div>
+					</Link>
+				</article>
+				<article>
+					<Link href="/quickstop" prefetch={false} className={`${styles.cover} ${styles.quickstop}`}>
+						<h3>Quick<br />stop.</h3>
+						<div className={styles.quickstopCards} aria-hidden="true"><i>Q</i><i>S</i></div>
 						<div className={styles.coverBottom}><span>Scorekeeper</span><span aria-hidden="true">↗</span></div>
 					</Link>
 				</article>
