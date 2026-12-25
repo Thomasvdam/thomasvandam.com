@@ -24,9 +24,8 @@
 .stepper { display: flex; align-items: center; gap: 10px; }
 .stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 4px; background: #fff5da; }
 .stepper output { font-size: 21px; font-weight: 800; min-width: 18px; text-align: center; }
-.nameGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.nameField { display: block; min-width: 0; }
-.nameField span { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.nameField { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.nameField span { min-width: 12px; text-align: center; font-size: 14px; font-weight: 800; }
 .nameField input { width: 100%; min-height: 44px; min-width: 0; border: 1.5px solid #8a7353; border-radius: 3px; background: #fff7e2; color: var(--ink); padding: 8px 10px; font-size: 16px; }
 .nameField input::placeholder { color: #836e50; }
 .primary { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; background: var(--red); color: #fff3d6; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 2px 3px 0 var(--ink); font-weight: 800; font-size: 15px; }

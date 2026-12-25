@@ -102,11 +102,6 @@
   border-radius: 8px;
   background: #ffffff1a;
 }
-.names {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
 .shell input {
   width: 100%;
   min-width: 0;

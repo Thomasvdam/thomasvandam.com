@@ -34,8 +34,6 @@
 .panelHeading h2 { font-size: 22px; font-weight: 800; }
 .panelHeading > span { font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .hint { font-size: 12px; color: var(--soft); margin: 8px 0 22px; line-height: 1.5; }
-.seats { display: grid; gap: 10px; }
-.seat { display: flex; align-items: center; gap: 10px; }
 .seatNumber { display: grid; place-items: center; min-width: 25px; font-family: var(--font-experiment-display), sans-serif; font-size: 27px; color: var(--player-color); font-weight: 800; font-style: italic; }
 .shell input, .shell select { background: #f3f5f9; border: 2px solid #ccd4df; color: var(--ink); border-radius: 8px; height: 54px; font-size: 16px; padding: 0 14px; min-width: 0; width: 100%; color-scheme: light; }
 .shell input::placeholder { color: #687287; }

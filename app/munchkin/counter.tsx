@@ -2,6 +2,8 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Crown, Minus, Plus, Swords } from "lucide-react";
+import { SortableList } from "@/components/ui/sortable-list";
+import { moveItem } from "@/lib/move-item";
 import { cn } from "@/lib/utils";
 import { DungeonHero } from "./dungeon-hero";
 import styles from "./counter.module.css";
@@ -63,7 +65,7 @@ function Counter() {
 					<form className={styles.setupPanel} onSubmit={event => { event.preventDefault(); save(Array.from({ length: count }, (_, i) => ({ name: names[i]?.trim() || `Player ${i + 1}`, level: 1 }))); setSetup(false); window.scrollTo({ top: 0 }); requestAnimationFrame(() => heading.current?.focus()); }}>
 						<div className={styles.panelTitle}><h2>Who’s playing?</h2></div>
 						<div className={styles.countRow}><span id="count-label">Players</span><div className={styles.stepper}><button type="button" aria-label="Fewer players" disabled={count === 2} onClick={() => setCount(count - 1)}><Minus size={18} /></button><output aria-labelledby="count-label" aria-live="polite">{count}</output><button type="button" aria-label="More players" disabled={count === 8} onClick={() => setCount(count + 1)}><Plus size={18} /></button></div></div>
-						<div className={styles.nameGrid}>{Array.from({ length: count }, (_, i) => <label className={styles.nameField} key={i}><span>Player {i + 1}</span><input value={names[i] ?? ""} placeholder={`Player ${i + 1}`} maxLength={24} autoComplete="off" onChange={event => setNames(previous => { const next = [...previous]; next[i] = event.target.value; return next; })} /></label>)}</div>
+						<SortableList count={count} itemLabel={i => names[i]?.trim() || `Player ${i + 1}`} onMove={(from, to) => setNames(moveItem(Array.from({ length: Math.max(count, names.length) }, (_, i) => names[i] ?? ""), from, to))}>{i => <label className={styles.nameField}><span aria-hidden="true">{i + 1}</span><input aria-label={`Player ${i + 1} name`} value={names[i] ?? ""} placeholder={`Player ${i + 1}`} maxLength={24} autoComplete="off" onChange={event => setNames(previous => { const next = [...previous]; next[i] = event.target.value; return next; })} /></label>}</SortableList>
 						{players && <p className={styles.resetNote}>Starting a new game resets everyone to level 1.</p>}
 						<button className={styles.primary} type="submit">{players ? "Start new game" : "Start game"}<ArrowRight size={21} /></button>
 						{players && <button type="button" className={styles.cancel} onClick={() => setSetup(false)}>Back to current game</button>}
