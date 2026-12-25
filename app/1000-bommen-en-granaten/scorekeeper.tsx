@@ -2,9 +2,9 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Minus, Plus, Skull, Undo2 } from "lucide-react";
+import { ArrowRight, Minus, Plus, Skull, Trophy, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { addTurn, parseGame, totals, type Game } from "./model";
+import { addTurn, nextPlayer, parseGame, progress, totals, winners, type Game } from "./model";
 import { PointsWheel } from "./points-wheel";
 import styles from "./scorekeeper.module.css";
 
@@ -33,7 +33,7 @@ function Counter() {
 	const [setup, setSetup] = useState(!initial.game);
 	const [names, setNames] = useState(initial.game?.names ?? ["", "", ""]);
 	const [count, setCount] = useState(initial.game?.names.length ?? 3);
-	const [player, setPlayer] = useState(initial.game?.turns.length ? (initial.game.turns.at(-1)!.player + 1) % initial.game.names.length : 0);
+	const [player, setPlayer] = useState(initial.game ? nextPlayer(initial.game) : 0);
 	const [points, setPoints] = useState(100);
 	const [skull, setSkull] = useState(false);
 	const [notice, setNotice] = useState(initial.notice);
@@ -41,6 +41,9 @@ function Counter() {
 	const [announcement, setAnnouncement] = useState("");
 	const heading = useRef<HTMLHeadingElement>(null);
 	const scores = game ? totals(game) : [];
+	const state = game ? progress(game) : null;
+	const finished = state?.phase === "finished";
+	const winning = game ? winners(game) : [];
 
 	function save(next: Game) {
 		setGame(next);
@@ -48,14 +51,29 @@ function Counter() {
 		catch { setNotice("Couldn’t save. Scores will be lost if you close this tab."); }
 	}
 
+	function start(playerNames: string[]) {
+		save({ version: 1, names: playerNames, turns: [] });
+		setPlayer(0); setPoints(100); setSkull(false); setError(""); setAnnouncement(""); setSetup(false);
+		requestAnimationFrame(() => heading.current?.focus());
+	}
+
+	function winnerText(current: Game) {
+		const players = winners(current);
+		return `${players.map(i => current.names[i]).join(" & ")} ${players.length > 1 ? "win" : "wins"}`;
+	}
+
 	function recordTurn(event: React.FormEvent) {
 		event.preventDefault();
 		if (!game) return;
 		try {
-			save(addTurn(game, player, points, skull ? "skull-island" : undefined));
-			setAnnouncement(skull ? `${game.names[player]} visited Skull Island. ${format(points)} deducted from every other player.` : `${signed(points)} for ${game.names[player]}. Total ${format(scores[player] + points)}.`);
-			setPlayer((player + 1) % game.names.length);
+			const next = addTurn(game, player, points, skull ? "skull-island" : undefined);
+			const { phase } = progress(next);
+			save(next);
+			const outcome = phase === "finished" ? ` ${winnerText(next)}.` : phase === state?.phase ? "" : phase === "final" ? " Final round." : " Nobody has 6,000 points. The game continues.";
+			setAnnouncement((skull ? `${game.names[player]} visited Skull Island. ${format(points)} deducted from every other player.` : `${signed(points)} for ${game.names[player]}. Total ${format(scores[player] + points)}.`) + outcome);
+			setPlayer(nextPlayer(next));
 			setPoints(100); setSkull(false); setError("");
+			if (phase === "finished") requestAnimationFrame(() => heading.current?.focus());
 		} catch (cause) { setError((cause as Error).message); }
 	}
 
@@ -68,9 +86,7 @@ function Counter() {
 			<div className={styles.intro}><h1 id="setup-title"><span className={styles.thousand}>1000</span> bommen<br /><em>&amp; granaten!</em></h1></div>
 			<form className={styles.panel} onSubmit={event => {
 				event.preventDefault();
-				save({ version: 1, names: Array.from({ length: count }, (_, i) => names[i]?.trim() || `Player ${i + 1}`), turns: [] });
-				setPlayer(0); setPoints(100); setSkull(false); setError(""); setAnnouncement(""); setSetup(false);
-				requestAnimationFrame(() => heading.current?.focus());
+				start(Array.from({ length: count }, (_, i) => names[i]?.trim() || `Player ${i + 1}`));
 			}}>
 				<h2>Who’s playing?</h2>
 				<div className={styles.countRow}><span id="player-count">Players</span><div className={styles.stepper}><button type="button" aria-label="Fewer players" disabled={count === 2} onClick={() => setCount(count - 1)}><Minus size={18} /></button><output aria-labelledby="player-count" aria-live="polite">{count}</output><button type="button" aria-label="More players" disabled={count === 8} onClick={() => setCount(count + 1)}><Plus size={18} /></button></div></div>
@@ -81,16 +97,20 @@ function Counter() {
 			</form>
 		</section> : game && <>
 			<div className={styles.tableHeading}><h1 ref={heading} tabIndex={-1}>1000 bommen<br /><span>&amp; granaten!</span></h1></div>
-			<div className={styles.players}>{game.names.map((name, i) => <button key={i} className={cn(styles.player, i === player && styles.selected)} aria-pressed={i === player} aria-label={`Enter points for ${name}, player ${i + 1}`} onClick={() => { setPlayer(i); setPoints(100); setSkull(false); setError(""); }}><span className={styles.playerName}>{name}</span><span className={styles.total}>{format(scores[i])}</span></button>)}</div>
+			<div className={styles.players}>{game.names.map((name, i) => <button key={i} className={cn(styles.player, (finished ? winning.includes(i) : i === player) && styles.selected, state?.phase === "final" && !state.pending.includes(i) && styles.played)} disabled={!state?.pending.includes(i)} aria-pressed={!finished && i === player} aria-label={`Enter points for ${name}, player ${i + 1}`} onClick={() => { setPlayer(i); setPoints(100); setSkull(false); setError(""); }}><span className={styles.playerName}>{name}</span><span className={styles.total}>{format(scores[i])}</span></button>)}</div>
 			<div className={styles.logGrid}>
-				<form className={styles.panel} onSubmit={recordTurn}>
-					<h2>Record points</h2>
-					<label className={styles.field}>Player<select value={player} onChange={event => { setPlayer(Number(event.target.value)); setPoints(100); setSkull(false); setError(""); }}>{game.names.map((name, i) => <option key={i} value={i}>{game.names.indexOf(name) !== game.names.lastIndexOf(name) ? `${name} (${i + 1})` : name}</option>)}</select></label>
+				{finished ? <section className={styles.panel} aria-labelledby="winner-title">
+					<Trophy size={40} aria-hidden="true" className={styles.trophy} />
+					<h2 id="winner-title" className={styles.winnerTitle}>{winnerText(game)}</h2>
+					<button type="button" className={styles.primary} onClick={() => start(game.names)}>Play again<ArrowRight size={20} /></button>
+				</section> : <form className={styles.panel} onSubmit={recordTurn}>
+					<h2>{state?.phase === "final" ? "Final round" : "Record points"}</h2>
+					<label className={styles.field}>Player<select value={player} onChange={event => { setPlayer(Number(event.target.value)); setPoints(100); setSkull(false); setError(""); }}>{game.names.map((name, i) => <option key={i} value={i} disabled={!state?.pending.includes(i)}>{game.names.indexOf(name) !== game.names.lastIndexOf(name) ? `${name} (${i + 1})` : name}</option>)}</select></label>
 					<button type="button" className={cn(styles.islandButton, skull && styles.islandActive)} aria-pressed={skull} onClick={() => { setSkull(!skull); setPoints(skull ? 100 : 400); setError(""); }}><Skull size={19} /> Skull Island</button>
 					<PointsWheel key={`${player}-${skull}`} value={points} skull={skull} onChange={value => { setPoints(value); setError(""); }} />
 					{error && <p id="score-error" role="alert" className={styles.error}>{error}</p>}
 					<button type="submit" className={styles.primary}>{skull ? "Apply Skull Island" : "Add points"}{skull ? <Skull size={20} /> : <Plus size={20} />}</button>
-				</form>
+				</form>}
 				<section className={styles.history} aria-labelledby="history-title"><div className={styles.historyHeading}><h2 id="history-title">Turn history</h2><button disabled={!game.turns.length} onClick={() => {
 					const last = game.turns.at(-1)!;
 					save({ ...game, turns: game.turns.slice(0, -1) }); setPlayer(last.player); setPoints(100); setSkull(false); setError(""); setAnnouncement(last.kind === "skull-island" ? `Undid Skull Island for ${game.names[last.player]}, restoring all other scores.` : `Undid ${signed(last.points)} for ${game.names[last.player]}.`);
