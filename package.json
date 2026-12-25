@@ -12,7 +12,7 @@
     "format": "bun fmt",
     "typecheck": "bun check",
     "icons": "node tools/generate-icons.mjs",
-    "test": "bun test app",
+    "test": "bun test app lib",
     "test:browser": "bun tools/test-right-on-track.mjs"
   },
   "dependencies": {

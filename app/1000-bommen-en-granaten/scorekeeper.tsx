@@ -3,6 +3,8 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, Skull, Trophy, Undo2 } from "lucide-react";
+import { SortableList } from "@/components/ui/sortable-list";
+import { moveItem } from "@/lib/move-item";
 import { cn } from "@/lib/utils";
 import { addTurn, nextPlayer, parseGame, progress, totals, winners, type Game } from "./model";
 import { PointsWheel } from "./points-wheel";
@@ -90,7 +92,7 @@ function Counter() {
 			}}>
 				<h2>Who’s playing?</h2>
 				<div className={styles.countRow}><span id="player-count">Players</span><div className={styles.stepper}><button type="button" aria-label="Fewer players" disabled={count === 2} onClick={() => setCount(count - 1)}><Minus size={18} /></button><output aria-labelledby="player-count" aria-live="polite">{count}</output><button type="button" aria-label="More players" disabled={count === 8} onClick={() => setCount(count + 1)}><Plus size={18} /></button></div></div>
-				<div className={styles.names}>{Array.from({ length: count }, (_, i) => <label key={i}>Player {i + 1}<input value={names[i] ?? ""} maxLength={24} autoComplete="off" placeholder={`Player ${i + 1}`} onChange={event => setNames(previous => { const next = [...previous]; next[i] = event.target.value; return next; })} /></label>)}</div>
+				<SortableList count={count} itemLabel={i => names[i]?.trim() || `Player ${i + 1}`} onMove={(from, to) => setNames(moveItem(Array.from({ length: Math.max(count, names.length) }, (_, i) => names[i] ?? ""), from, to))}>{i => <label className={styles.nameField}><span aria-hidden="true">{i + 1}</span><input aria-label={`Player ${i + 1} name`} value={names[i] ?? ""} maxLength={24} autoComplete="off" placeholder={`Player ${i + 1}`} onChange={event => setNames(previous => { const next = [...previous]; next[i] = event.target.value; return next; })} /></label>}</SortableList>
 				{game && <p className={styles.hint}>This resets the scores.</p>}
 				<button className={styles.primary} type="submit">{game ? "Start new game" : "Start game"}<ArrowRight size={20} /></button>
 				{game && <button type="button" className={styles.cancel} onClick={() => setSetup(false)}>Cancel</button>}

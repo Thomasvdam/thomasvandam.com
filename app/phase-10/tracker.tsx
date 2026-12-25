@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Check, ChevronDown, Flag, Minus, Plus, RotateCcw, Trophy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SortableList } from "@/components/ui/sortable-list";
+import { moveItem, movedIndex } from "@/lib/move-item";
 import { cn } from "@/lib/utils";
 import { PHASES, finalists, gameWinner, newGame, nextGameStarter, saveRound, standings, undoRound, type Game } from "./model";
 import { readTable, updateTable, writeTable } from "./history";
@@ -113,14 +115,14 @@ function Tracker() {
 						<form onSubmit={event => { event.preventDefault(); try { setGame(newGame(names, firstStarter)); setError(""); setNotice(""); window.scrollTo({ top: 0 }); } catch (cause) { setError((cause as Error).message); } }} className={styles.setupPanel}>
 							<div className={styles.panelHeading}><h2>Who’s playing?</h2><span>{names.length} / 6</span></div>
 							<p className={styles.hint}>Add 2–6 players clockwise around the table.</p>
-							<div className={styles.seats}>
-								{names.map((name, index) => <div className={styles.seat} key={index}>
+							<SortableList count={names.length} itemLabel={index => names[index].trim() || `Player ${index + 1}`} onMove={(from, to) => { setNames(moveItem(names, from, to)); setFirstStarter(movedIndex(firstStarter, from, to)); }}>
+								{index => <>
 									<span className={cn(styles.seatNumber, styles[`color${index}`])}>{String(index + 1).padStart(2, "0")}</span>
 									<label className={styles.srOnly} htmlFor={`player-${index}`}>Player {index + 1} name</label>
-									<input id={`player-${index}`} value={name} maxLength={24} autoComplete="off" placeholder={`Player ${index + 1}`} required onChange={event => setNames(names.map((value, i) => i === index ? event.target.value : value))} />
+									<input id={`player-${index}`} value={names[index]} maxLength={24} autoComplete="off" placeholder={`Player ${index + 1}`} required onChange={event => setNames(names.map((value, i) => i === index ? event.target.value : value))} />
 									{names.length > 2 && <Button type="button" variant="ghost" className={styles.iconButton} aria-label={`Remove player ${index + 1}`} onClick={() => { setNames(names.filter((_, i) => i !== index)); setFirstStarter(firstStarter === index ? 0 : firstStarter > index ? firstStarter - 1 : firstStarter); }}><X /></Button>}
-								</div>)}
-							</div>
+								</>}
+							</SortableList>
 							{names.length < 6 && <Button type="button" variant="outline" className={styles.addPlayer} onClick={() => setNames([...names, ""])}><Plus /> Add player</Button>}
 							<label className={styles.selectLabel} htmlFor="first-starter">Who takes the first turn?</label>
 							<select id="first-starter" value={firstStarter} onChange={event => setFirstStarter(Number(event.target.value))}>{names.map((name, index) => <option key={index} value={index}>{name.trim() || `Player ${index + 1}`}</option>)}</select>

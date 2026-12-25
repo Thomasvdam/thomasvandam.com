@@ -1,0 +1,320 @@
+.shell {
+  --panel: #3b1d4f;
+  --purple: #7b3f98;
+  --orange: #ff9d4d;
+  --line: #ffffff24;
+  min-height: 100svh;
+  padding: 0 16px 40px;
+  background: linear-gradient(172deg, var(--purple) 0 34%, #4c2766 34.1%);
+  color: #fff;
+  font-family: var(--font-experiment-body), sans-serif;
+}
+.container {
+  max-width: 680px;
+  margin: auto;
+}
+.shell button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.shell button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.shell :is(button, a, input):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.header {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.header :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.title,
+.roundTitle {
+  font:
+    900 clamp(64px, 17vw, 120px)/0.85 var(--font-experiment-display),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+.title {
+  margin: 20px 0 32px;
+}
+.title span {
+  color: var(--orange);
+}
+.roundTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(42px, 10vw, 60px);
+  line-height: 1;
+  margin: 12px 0 20px;
+  overflow-wrap: anywhere;
+}
+.roundTitle:focus {
+  outline: none;
+}
+.roundTitle svg {
+  color: var(--orange);
+  flex-shrink: 0;
+}
+.panel,
+.history {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 24px #1d0b2955;
+}
+.panel h2,
+.history h2 {
+  font:
+    800 28px/1 var(--font-experiment-display),
+    sans-serif;
+  text-transform: uppercase;
+}
+.stepperRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0;
+}
+.stepperRow output {
+  min-width: 24px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+.stepperRow button,
+.entry button {
+  height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #ffffff1a;
+}
+.shell input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: #32163f;
+  font-size: 16px;
+  font-weight: 600;
+}
+.shell input::placeholder {
+  color: #7a6685;
+  font-weight: 400;
+}
+.hint {
+  font-size: 13px;
+  color: #e2d5ea;
+  margin-top: 16px;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  margin-top: 20px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #32163f;
+  font-weight: 800;
+}
+.primary:hover {
+  background: #ffb273;
+}
+.secondary {
+  display: block;
+  margin: 12px auto 0;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.columnLabel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+}
+.players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.players li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.playerInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 10px;
+}
+.playerName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.total {
+  font:
+    800 30px/1 var(--font-experiment-display),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.total small {
+  font-size: 16px;
+  color: #cdb8da;
+}
+.track {
+  width: 100%;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 5px;
+  background: #ffffff1f;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transition: width 0.3s;
+}
+.winner {
+  color: var(--orange);
+}
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shell .entry input {
+  width: 52px;
+  height: 44px;
+  padding: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.entry .zeroButton {
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.entry .zeroActive {
+  background: var(--orange);
+  color: #32163f;
+}
+.history {
+  margin-top: 20px;
+}
+.historyHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.historyHeading button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.tableScroll {
+  overflow-x: auto;
+}
+.history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.history :is(th, td) {
+  padding: 10px 8px;
+  text-align: right;
+  border-top: 1px solid var(--line);
+}
+.history thead th {
+  border: 0;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history th:first-child {
+  text-align: left;
+  color: #cdb8da;
+}
+.zero {
+  color: var(--orange);
+  font-weight: 800;
+}
+.error {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #ffafc1;
+}
+.notice {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: #9b1e3f;
+  font-size: 14px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .panel,
+  .history {
+    padding: 18px 16px;
+  }
+  .columnLabel {
+    justify-content: flex-start;
+  }
+  .players li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .entry .zeroButton {
+    margin-right: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track i {
+    transition: none;
+  }
+}

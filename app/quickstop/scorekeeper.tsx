@@ -3,6 +3,8 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, Trophy, Undo2, Zap } from "lucide-react";
+import { SortableList } from "@/components/ui/sortable-list";
+import { moveItem } from "@/lib/move-item";
 import { cn } from "@/lib/utils";
 import {
   MAX_PLAYERS,
@@ -143,12 +145,15 @@ function Counter() {
                   <Plus size={18} />
                 </button>
               </div>
-              <div className={styles.names}>
-                {names.map((name, i) => (
+              <SortableList
+                count={names.length}
+                itemLabel={(i) => names[i].trim() || `Player ${i + 1}`}
+                onMove={(from, to) => setNames(moveItem(names, from, to))}
+              >
+                {(i) => (
                   <input
-                    key={i}
                     aria-label={`Player ${i + 1} name`}
-                    value={name}
+                    value={names[i]}
                     maxLength={24}
                     autoComplete="off"
                     placeholder={`Player ${i + 1}`}
@@ -160,8 +165,8 @@ function Counter() {
                       )
                     }
                   />
-                ))}
-              </div>
+                )}
+              </SortableList>
               {game && <p className={styles.hint}>This resets the scores.</p>}
               <button className={styles.primary} type="submit">
                 Start game
