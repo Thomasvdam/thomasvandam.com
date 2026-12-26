@@ -1,16 +1,31 @@
 .shell {
-  --panel: #3b1d4f;
-  --purple: #7b3f98;
-  --orange: #ff9d4d;
-  --line: #ffffff24;
+  --purple: #55256f;
+  --red: #cc1f2c;
+  --yellow: #f6d714;
+  --ink: #3c1850;
+  --header: var(--ink);
+  --focus: #2452b5;
+  --muted: #75607f;
+  --muted-input: #75607f;
+  --control: #ece4f1;
+  --accent: var(--red);
+  --bar: var(--purple);
+  --dash: #b9a3c6;
+  --primary-hover: #b01824;
+  --error: var(--red);
+  --display: var(--font-take-five-display);
   min-height: 100svh;
-  padding: 0 16px 40px;
-  background: linear-gradient(172deg, var(--purple) 0 34%, #4c2766 34.1%);
-  color: #fff;
+  padding: 0 16px 48px;
+  border-bottom: 18px solid var(--red);
+  background:
+    linear-gradient(var(--yellow) 0 0) 0 0 / 100% 60px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='76' fill='%237d4a2c' fill-opacity='.5'%3E%3Cg id='a'%3E%3Cpath transform='translate(10 8) rotate(8 11 12) scale(.62)' d='M3 0 0 9l1.5 5h7v3l3.5 4v3l-3 3 2 4h2.500l.5 3h4l.5-3H21l2-4-3-3v-3l3.500-4v-3h7L32 9 29 0l-1 8-4.500 1.500 1-6L20 6.500 19 10l-3-1-3 1-1-3.500-4.500-3 1 6L4 8Z'/%3E%3C/g%3E%3Cuse href='%23a' x='46' y='38'/%3E%3C/svg%3E")
+      0 56px var(--yellow);
+  color: var(--ink);
   font-family: var(--font-experiment-body), sans-serif;
 }
 .container {
-  max-width: 680px;
+  max-width: 640px;
   margin: auto;
 }
 .shell button {
@@ -18,68 +33,79 @@
   touch-action: manipulation;
 }
 .shell button:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: default;
 }
 .shell :is(button, a, input):focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .header {
-  min-height: 68px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header);
 }
 .header :is(a, button) {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
-.title,
-.roundTitle {
-  font:
-    900 clamp(64px, 17vw, 120px)/0.85 var(--font-experiment-display),
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -1px;
+.header :is(a, button):focus-visible {
+  outline-color: var(--header);
 }
-.title {
-  margin: 20px 0 32px;
-}
-.title span {
-  color: var(--orange);
+.title svg {
+  width: min(100%, 440px);
+  margin: 4px auto 18px;
+  filter: drop-shadow(2px 5px 0 #7d4a2c66);
 }
 .roundTitle {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: clamp(42px, 10vw, 60px);
-  line-height: 1;
-  margin: 12px 0 20px;
+  gap: 14px;
+  margin: 6px 0 18px;
+  padding-left: 5px;
+  font:
+    400 clamp(38px, 11vw, 54px) / 1.1 var(--display),
+    sans-serif;
+  color: #fff;
+  -webkit-text-stroke: 9px var(--purple);
+  paint-order: stroke fill;
+  filter: drop-shadow(2px 4px 0 #7d4a2c66);
   overflow-wrap: anywhere;
 }
 .roundTitle:focus {
   outline: none;
 }
 .roundTitle svg {
-  color: var(--orange);
   flex-shrink: 0;
+  color: var(--red);
 }
 .panel,
 .history {
-  background: var(--panel);
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 8px 24px #1d0b2955;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 2px 5px 0 #7d4a2c66;
 }
 .panel h2,
 .history h2 {
   font:
-    800 28px/1 var(--font-experiment-display),
+    400 24px/1 var(--display),
     sans-serif;
-  text-transform: uppercase;
+}
+.columnLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.columnLabel svg {
+  color: #2452b5;
 }
 .stepperRow {
   display: flex;
@@ -88,19 +114,25 @@
   margin: 18px 0;
 }
 .stepperRow output {
-  min-width: 24px;
+  min-width: 28px;
   text-align: center;
-  font-size: 22px;
-  font-weight: 700;
+  font:
+    400 26px/1 var(--display),
+    sans-serif;
 }
 .stepperRow button,
 .entry button {
   height: 44px;
-  min-width: 44px;
-  display: grid;
-  place-items: center;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 8px;
-  background: #ffffff1a;
+  background: var(--control);
+  font-weight: 700;
+}
+.stepperRow button {
+  width: 48px;
 }
 .shell input {
   width: 100%;
@@ -108,18 +140,19 @@
   height: 48px;
   padding: 0 12px;
   border-radius: 8px;
+  border: 2px solid var(--purple);
   background: #fff;
-  color: #32163f;
+  color: var(--ink);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .shell input::placeholder {
-  color: #7a6685;
-  font-weight: 400;
+  color: var(--muted-input);
+  font-weight: 500;
 }
 .hint {
-  font-size: 13px;
-  color: #e2d5ea;
+  font-size: 14px;
+  color: var(--muted);
   margin-top: 16px;
 }
 .primary {
@@ -127,16 +160,16 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 54px;
-  padding: 0 18px;
-  margin-top: 20px;
+  min-height: 56px;
+  padding: 0 20px;
+  margin-top: 22px;
   border-radius: 8px;
-  background: var(--orange);
-  color: #32163f;
-  font-weight: 800;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
 }
 .primary:hover {
-  background: #ffb273;
+  background: var(--primary-hover);
 }
 .secondary {
   display: block;
@@ -145,90 +178,148 @@
   padding: 0 16px;
   font-size: 14px;
 }
-.columnLabel {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--orange);
-}
 .players {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .players li {
-  display: flex;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
   align-items: center;
-  gap: 20px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 10px 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e3d8e9;
+}
+.players li:has(.entry) > :first-child {
+  grid-row: span 2;
 }
 .playerInfo {
-  flex: 1;
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   column-gap: 10px;
 }
 .playerName {
   flex: 1;
   min-width: 0;
   font-weight: 700;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.total {
-  font:
-    800 30px/1 var(--font-experiment-display),
-    sans-serif;
+.nextTotal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-.total small {
-  font-size: 16px;
-  color: #cdb8da;
+  color: var(--accent);
 }
 .track {
+  position: relative;
   width: 100%;
-  height: 5px;
-  margin-top: 8px;
-  border-radius: 5px;
-  background: #ffffff1f;
+  height: 7px;
+  margin-top: 7px;
+  background: var(--control);
   overflow: hidden;
 }
 .track i {
-  display: block;
-  height: 100%;
-  background: var(--orange);
-  transition: width 0.3s;
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--bar);
+  transition: width 0.2s;
 }
-.winner {
-  color: var(--orange);
+.track .pending {
+  opacity: 0.45;
 }
 .entry {
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: 6px;
+  grid-column: 2;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .shell .entry input {
-  width: 52px;
   height: 44px;
   padding: 0;
   text-align: center;
-  font-size: 18px;
-  font-weight: 800;
+  font:
+    400 20px/1 var(--display),
+    sans-serif;
 }
-.entry .zeroButton {
-  padding: 0 12px;
-  font-size: 13px;
-  font-weight: 700;
+.shell .entry input:placeholder-shown {
+  background: transparent;
+  color: var(--ink);
+  border: 2px dashed var(--dash);
+}
+.shell .entry input::placeholder {
+  color: var(--muted);
 }
 .entry .zeroActive {
-  background: var(--orange);
-  color: #32163f;
+  background: var(--purple);
+  color: #fff;
+}
+.entry .add {
+  background: var(--purple);
+  color: #fff;
+  font-size: 17px;
+}
+.winner .playerName {
+  color: var(--red);
+}
+.winner .playerInfo svg {
+  color: var(--red);
+}
+/* Playing card: white border, colored face, bull head behind the number. */
+.card {
+  --face: #fff;
+  --bull: #55256f;
+  --number: #fff;
+  --outline: #1c1022;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 64px;
+  border: 4px solid #fff;
+  border-radius: 7px;
+  background: var(--face);
+  box-shadow: 0 0 0 1.5px #cbbcd4;
+}
+.card b {
+  z-index: 1;
+  font:
+    400 22px/1 var(--display),
+    sans-serif;
+  color: var(--number);
+  -webkit-text-stroke: 5px var(--outline);
+  paint-order: stroke fill;
+}
+.cardBull {
+  position: absolute;
+  width: 34px;
+  color: var(--bull);
+}
+.tier2 {
+  --face: #8fd3f2;
+  --bull: #2f6db5;
+}
+.tier3 {
+  --face: #f8a52b;
+  --bull: #e0353b;
+  --number: #a5e0f7;
+}
+.tier4 {
+  --face: #e0353b;
+  --bull: #3d58a8;
+  --number: #ffc02e;
+  --outline: #55256f;
+}
+.tier5 {
+  --face: #55256f;
+  --bull: #e0353b;
+  --number: #ffe52e;
+  --outline: #7a2a10;
 }
 .history {
   margin-top: 20px;
@@ -244,7 +335,8 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 700;
 }
 .tableScroll {
   overflow-x: auto;
@@ -252,13 +344,13 @@
 .history table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .history :is(th, td) {
   padding: 10px 8px;
   text-align: right;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #e3d8e9;
 }
 .history thead th {
   border: 0;
@@ -269,21 +361,21 @@
 }
 .history th:first-child {
   text-align: left;
-  color: #cdb8da;
+  color: var(--muted);
 }
 .zero {
-  color: var(--orange);
-  font-weight: 800;
+  color: var(--accent);
+  font-weight: 700;
 }
 .error {
   margin-top: 16px;
   font-size: 14px;
-  color: #ffafc1;
+  font-weight: 700;
+  color: var(--error);
 }
 .notice {
   margin-top: 16px;
   padding: 14px;
-  border-radius: 8px;
   background: #fff;
   color: #9b1e3f;
   font-size: 14px;
@@ -296,21 +388,16 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (max-width: 560px) {
-  .panel,
-  .history {
-    padding: 18px 16px;
+@media (min-width: 600px) {
+  .players li:has(.entry) {
+    grid-template-columns: 46px minmax(0, 1fr) 290px;
   }
-  .columnLabel {
-    justify-content: flex-start;
+  .players li .entry {
+    grid-column: auto;
+    grid-row: auto;
   }
-  .players li {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .entry .zeroButton {
-    margin-right: auto;
+  .players li:has(.entry) > :first-child {
+    grid-row: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {

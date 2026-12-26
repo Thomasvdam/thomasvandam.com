@@ -45,6 +45,12 @@ export function winners(game: Game): number[] {
   return scores.flatMap((score, player) => (score === lowest ? [player] : []));
 }
 
+/** Player indexes from lowest to highest total. */
+export function standings(game: Game): number[] {
+  const scores = totals(game);
+  return scores.map((_, i) => i).sort((a, b) => scores[a] - scores[b]);
+}
+
 export function setDraft(
   game: Game,
   player: number,
@@ -55,6 +61,15 @@ export function setDraft(
     ...game,
     draft: game.draft.map((value, i) => (i === player ? points : value)),
   };
+}
+
+/** Adds to a player's draft, stopping at the most points a round can hold. */
+export function addPoints(game: Game, player: number, amount: number): Game {
+  const points = Math.min(
+    MAX_ROUND_POINTS,
+    Math.max(0, (game.draft[player] ?? 0) + amount),
+  );
+  return setDraft(game, player, points);
 }
 
 export function saveRound(game: Game): Game {

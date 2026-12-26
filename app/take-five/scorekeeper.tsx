@@ -11,20 +11,28 @@ import {
   MAX_ROUND_POINTS,
   MIN_PLAYERS,
   TARGET,
+  addPoints,
   isFinished,
   newGame,
   parseGame,
   saveRound,
   setDraft,
+  standings,
   totals,
   undoRound,
   winners,
   type Game,
 } from "./model";
 import { BullHead } from "./bull-head";
+import { Logo } from "./logo";
 import styles from "./scorekeeper.module.css";
 
+/** Totals climb through the colors of the 1, 2, 3, 5, and 7 bull head cards. */
+const cardTier = (total: number) =>
+  total >= TARGET ? 5 : total >= 50 ? 4 : total >= 35 ? 3 : total >= 20 ? 2 : 1;
+
 const STORAGE_KEY = "take-five-v1";
+const progress = (total: number) => `${Math.min(100, (total / TARGET) * 100)}%`;
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
@@ -65,6 +73,11 @@ function Counter() {
   const scores = game ? totals(game) : [];
   const finished = game ? isFinished(game) : false;
   const winning = game ? winners(game) : [];
+  const order = game
+    ? finished
+      ? standings(game)
+      : game.names.map((_, i) => i)
+    : [];
 
   function save(next: Game) {
     setGame(next);
@@ -123,7 +136,7 @@ function Counter() {
         {setup ? (
           <section className={styles.setup}>
             <h1 className={styles.title}>
-              Take <span>five</span>
+              <Logo />
             </h1>
             <form className={styles.panel} onSubmit={start}>
               <h2>Players</h2>
@@ -206,25 +219,45 @@ function Counter() {
                   </p>
                 )}
                 <ul className={styles.players}>
-                  {game.names.map((name, i) => {
+                  {order.map((i) => {
+                    const name = game.names[i];
                     const points = game.draft[i];
                     return (
                       <li
                         key={i}
                         className={cn(winning.includes(i) && styles.winner)}
                       >
+                        <span
+                          className={cn(
+                            styles.card,
+                            styles[`tier${cardTier(scores[i])}`],
+                          )}
+                        >
+                          <span className={styles.srOnly}>Total </span>
+                          <b>{scores[i]}</b>
+                          <BullHead className={styles.cardBull} />
+                        </span>
                         <div className={styles.playerInfo}>
                           <span className={styles.playerName}>{name}</span>
-                          <span className={styles.total}>
-                            {scores[i]}
-                            <small> / {TARGET}</small>
-                          </span>
+                          {winning.includes(i) && (
+                            <Trophy size={20} aria-hidden="true" />
+                          )}
+                          {!!points && (
+                            <span className={styles.nextTotal}>
+                              <ArrowRight size={14} aria-hidden="true" />
+                              <span className={styles.srOnly}>New total </span>
+                              {scores[i] + points}
+                            </span>
+                          )}
+
                           <div className={styles.track} aria-hidden="true">
                             <i
+                              className={styles.pending}
                               style={{
-                                width: `${Math.min(100, (scores[i] / TARGET) * 100)}%`,
+                                width: progress(scores[i] + (points ?? 0)),
                               }}
                             />
+                            <i style={{ width: progress(scores[i]) }} />
                           </div>
                         </div>
                         {!finished && (
@@ -251,9 +284,7 @@ function Counter() {
                               type="button"
                               aria-label="Remove one point"
                               disabled={!points}
-                              onClick={() =>
-                                save(setDraft(game, i, points! - 1))
-                              }
+                              onClick={() => save(addPoints(game, i, -1))}
                             >
                               <Minus size={18} />
                             </button>
@@ -276,16 +307,22 @@ function Counter() {
                                   );
                               }}
                             />
-                            <button
-                              type="button"
-                              aria-label="Add one point"
-                              disabled={points === MAX_ROUND_POINTS}
-                              onClick={() =>
-                                save(setDraft(game, i, (points ?? 0) + 1))
-                              }
-                            >
-                              <Plus size={18} />
-                            </button>
+                            {[1, 5].map((amount) => (
+                              <button
+                                key={amount}
+                                type="button"
+                                className={styles.add}
+                                aria-label={
+                                  amount === 1
+                                    ? "Add one point"
+                                    : "Add five points"
+                                }
+                                disabled={points === MAX_ROUND_POINTS}
+                                onClick={() => save(addPoints(game, i, amount))}
+                              >
+                                +{amount}
+                              </button>
+                            ))}
                           </div>
                         )}
                       </li>
