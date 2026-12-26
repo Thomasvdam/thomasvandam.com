@@ -1,0 +1,523 @@
+.page {
+  --ink: #174444;
+  --deep: #155656;
+  --paper: #fff8e7;
+  color-scheme: light;
+  color: var(--ink);
+  font:
+    700 16px/1.35 var(--body),
+    sans-serif;
+  min-height: 100svh;
+  padding: clamp(22px, 5vh, 68px) 12px 48px;
+  background: #286363 url(/images/harmonies/valley.webp) center top/100% 100%
+    no-repeat;
+}
+.page header {
+  text-align: center;
+  margin: 0 auto 26px;
+  width: fit-content;
+  color: #104848;
+  text-shadow: 0 2px 0 #fff4cb;
+}
+.page h1 {
+  font:
+    800 clamp(56px, 6.4vw, 92px)/1 var(--title),
+    serif;
+  letter-spacing: -0.045em;
+  font-variant: small-caps;
+}
+.page header p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  font-weight: 900;
+}
+.page header p:before,
+.page header p:after {
+  content: "";
+  width: 48px;
+  height: 2px;
+  background: #b57837;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.page header p:after {
+  transform: rotate(180deg);
+}
+.bar,
+.extra,
+.page dialog {
+  background: linear-gradient(115deg, #fffdf5aa, transparent 65%), var(--paper);
+  border: 1px solid #fff4cc;
+  border-radius: 22px;
+  box-shadow:
+    0 16px 38px #123c4055,
+    0 3px 6px #512e1a33;
+}
+.sheet {
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 232px));
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+.cards[data-count="1"] {
+  --columns: 1;
+}
+.cards[data-count="3"] {
+  --columns: 3;
+}
+.cards[data-count="4"] {
+  --columns: 4;
+}
+/* Modelled on the printed pad: cardboard, torn paper and painted blobs. */
+.card {
+  --torn: polygon(
+    2% 9%,
+    14% 3%,
+    27% 7%,
+    41% 1%,
+    58% 5%,
+    73% 0,
+    88% 6%,
+    98% 4%,
+    96% 28%,
+    100% 47%,
+    97% 70%,
+    99% 93%,
+    84% 97%,
+    69% 94%,
+    52% 100%,
+    36% 95%,
+    19% 99%,
+    3% 94%,
+    4% 71%,
+    0 52%,
+    3% 30%
+  );
+  display: flex;
+  flex-direction: column;
+  color: #35241a;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e6c08d;
+  background: linear-gradient(160deg, #d9ad75, #c08d55);
+  box-shadow:
+    0 14px 30px #123c4055,
+    0 2px 4px #512e1a55;
+}
+.name,
+.landscape,
+.slot,
+.sum output,
+.total output {
+  position: relative;
+  isolation: isolate;
+}
+.name::before,
+.landscape::before,
+.slot::before,
+.sum output::before,
+.total output::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blob, #fff6e3);
+  clip-path: var(--torn);
+}
+.name {
+  --blob: #f0d3a4;
+}
+.page .name input,
+.page .slot input {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: var(--hand), cursive;
+  text-align: center;
+}
+.page .name input {
+  font-size: 20px;
+  padding: 6px 10px;
+  text-overflow: ellipsis;
+}
+.name input::placeholder {
+  color: #6b4c33;
+  opacity: 1;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  flex: 1;
+  gap: 6px 10px;
+  margin-top: 10px;
+}
+.columns h2 {
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #8a5a3245;
+}
+.page .landscape {
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  min-height: 62px;
+  padding: 6px 2px;
+}
+.landscape small {
+  font-size: 11px;
+  line-height: 1.2;
+}
+.landscape b,
+.sum,
+.total {
+  font-family: var(--hand), cursive;
+}
+.landscape b {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.landscape .token {
+  position: absolute;
+  top: -3px;
+  left: -5px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.landscape .token svg {
+  width: 14px;
+}
+.slot {
+  --blob: #f7cf9b;
+  display: block;
+  flex: 1;
+  min-height: 40px;
+}
+.slot svg {
+  position: absolute;
+  left: 7px;
+  top: calc(50% - 7px);
+  color: #76508a;
+  pointer-events: none;
+}
+.slot:last-child {
+  --blob: #e3cde6;
+}
+.page .slot input {
+  height: 100%;
+  min-height: 40px;
+  font-size: 20px;
+  padding: 2px 18px;
+}
+.sum,
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1;
+}
+.sum output,
+.total output {
+  flex: 1;
+  padding: 10px 0 7px;
+  text-align: center;
+}
+.sum span {
+  width: 20px;
+  text-align: center;
+}
+.total {
+  position: relative;
+  gap: 8px;
+  font-size: 32px;
+}
+.total output {
+  flex: 0 1 100px;
+}
+.total span {
+  width: 20px;
+}
+.total::after {
+  content: "";
+  width: 20px;
+}
+.total svg {
+  position: absolute;
+  right: 4px;
+  color: #7d3c10;
+  fill: #ffce68;
+}
+.page button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  font-weight: 800;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+.page button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.page button:focus-visible,
+.page input:focus-visible {
+  outline: 3px solid #d99030;
+  outline-offset: -2px;
+}
+.bar,
+.line,
+.extra,
+.extra div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bar {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.bar > button {
+  padding: 0 6px;
+}
+.switch {
+  background: #eae4cf;
+  padding: 4px;
+  border-radius: 14px;
+}
+.switch button {
+  padding: 0 15px;
+  min-height: 35px;
+}
+.switch button[aria-pressed="true"],
+.primary {
+  background: var(--deep);
+  color: #fff9e8;
+  box-shadow: 0 2px 3px #18342d35;
+}
+.page dialog h2 {
+  font:
+    700 28px/1.1 var(--title),
+    serif;
+  margin-right: 22px;
+}
+.token {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 36px;
+  height: 36px;
+  margin-right: 14px;
+  border-radius: 50%;
+  color: #fff9e3;
+  box-shadow:
+    inset 0 2px 1px #ffffff61,
+    inset 0 -3px 0 #39170030,
+    0 2px 2px #35181133;
+  background-image: linear-gradient(135deg, #fff2, transparent 65%);
+  transform: translateY(-1px);
+}
+.extra {
+  padding: 16px 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.extra div {
+  flex-wrap: wrap;
+}
+.page input,
+.page select {
+  background: #fffdf6;
+  border: 1px solid #cdbfa3;
+  border-radius: 9px;
+  padding: 8px;
+  width: 58px;
+  font-size: 16px;
+  text-align: center;
+}
+.page select {
+  width: auto;
+}
+.page dialog {
+  color: inherit;
+  margin: auto;
+  width: min(410px, 94vw);
+  padding: 26px;
+  max-height: 90dvh;
+}
+.page dialog::backdrop {
+  background: #082c32a8;
+  backdrop-filter: blur(3px);
+}
+.page dialog p {
+  margin: 12px 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.page dialog small {
+  display: block;
+  margin-bottom: 8px;
+}
+.page .close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+}
+.line {
+  margin: 14px 0;
+}
+.line span {
+  margin-right: auto;
+}
+.line button {
+  background: #ebe2ca;
+  width: 40px;
+  flex-shrink: 0;
+}
+.line input:not([inputmode]) {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+.primary,
+.next {
+  width: 100%;
+  margin-top: 16px;
+}
+.page .primary {
+  min-height: 48px;
+}
+.page .next {
+  margin-top: 5px;
+}
+@media (hover: hover) {
+  .bar button:not([aria-pressed="true"]):hover,
+  .page dialog button:not(.primary):enabled:hover {
+    background: #eadab6;
+  }
+  .landscape:hover::before {
+    filter: brightness(1.08);
+  }
+  .primary:hover {
+    background: #20706b;
+  }
+}
+@media (max-width: 1080px) {
+  .page {
+    background-size: cover;
+  }
+  .cards[data-count="4"] {
+    --columns: 2;
+  }
+}
+@media (max-width: 720px) {
+  .page {
+    padding: 24px 8px 32px;
+    background:
+      linear-gradient(transparent 215px, #245654 310px) no-repeat,
+      url(/images/harmonies/valley.webp) center top/100% 315px no-repeat,
+      #245654;
+  }
+  .page header {
+    height: 151px;
+    margin-bottom: 12px;
+  }
+  .page h1 {
+    font-size: clamp(40px, 11vw, 62px);
+  }
+  .page header p {
+    font-size: 10px;
+    gap: 7px;
+  }
+  .page header p:before,
+  .page header p:after {
+    width: 22px;
+  }
+  .bar,
+  .extra {
+    border-radius: 16px;
+  }
+  .cards,
+  .cards[data-count="3"] {
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .cards[data-count="3"] {
+    --columns: 2;
+  }
+  .card {
+    padding: 8px;
+  }
+  .columns {
+    gap: 5px 6px;
+  }
+  .column {
+    padding: 5px;
+  }
+  .bar {
+    padding: 10px 8px;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .bar > button {
+    gap: 4px;
+  }
+  .bar > button span {
+    display: none;
+  }
+  .switch button {
+    padding: 0 8px;
+  }
+  .extra {
+    padding: 12px;
+  }
+  .page dialog {
+    padding: 22px 16px;
+  }
+  .line {
+    gap: 6px;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .page {
+    padding: 18px 12px;
+  }
+  .page header {
+    margin-bottom: 16px;
+  }
+  .page h1 {
+    font-size: 66px;
+  }
+  .bar {
+    padding-block: 6px;
+  }
+}

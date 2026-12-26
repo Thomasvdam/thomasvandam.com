@@ -389,6 +389,9 @@
 .takeFiveCards i:nth-child(1) { left: 0; top: 8px; transform: rotate(-14deg); }
 .takeFiveCards i:nth-child(2) svg { color: #e0353b; }
 .takeFiveCards i:nth-child(2) { background: #55256f; color: #ffe52e; right: 0; top: 4px; transform: rotate(10deg); }
+.harmonies { background: #fae7bc url(/images/harmonies/valley.webp) center / 100% 100% no-repeat; color: #104848; }
+.cover.harmonies h3 { font: bold small-caps clamp(28px, 3.2vw, 46px)/1.1 Georgia, serif; text-transform: none; text-align: center; margin-top: 12px; }
+.harmonies .coverBottom { bottom: 0; left: 0; right: 0; padding: 10px 25px; background: #155656; color: #fff8e7; }
 .faraway { background: #f7f5f1; color: #3b2142; }
 .faraway .coverBottom { bottom: 0; left: 0; right: 0; padding: 10px 25px; background: #b84312; color: #fff; }
 .farawayArt { position: absolute; right: -14px; bottom: 34px; width: min(78%, 330px); }
