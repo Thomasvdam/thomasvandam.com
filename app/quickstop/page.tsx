@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { experimentBody, experimentDisplay } from "@/app/experiment-fonts";
+import { quickstopBody, quickstopDisplay } from "./fonts";
 import { Scorekeeper } from "./scorekeeper";
 
 export const metadata: Metadata = {
@@ -9,9 +9,7 @@ export const metadata: Metadata = {
 
 export default function QuickstopPage() {
   return (
-    <main
-      className={`${experimentBody.variable} ${experimentDisplay.variable}`}
-    >
+    <main className={`${quickstopBody.variable} ${quickstopDisplay.variable}`}>
       <Scorekeeper />
     </main>
   );

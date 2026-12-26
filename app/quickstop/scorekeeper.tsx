@@ -11,19 +11,23 @@ import {
   MAX_ROUND_POINTS,
   MIN_PLAYERS,
   TARGET,
+  addPoints,
   isFinished,
   newGame,
   parseGame,
   saveRound,
   setDraft,
+  standings,
   totals,
   undoRound,
   winners,
   type Game,
 } from "./model";
+import { Gunslinger, LetterCard } from "./artwork";
 import styles from "./scorekeeper.module.css";
 
 const STORAGE_KEY = "quickstop-v1";
+const progress = (total: number) => `${Math.min(100, (total / TARGET) * 100)}%`;
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
@@ -64,6 +68,11 @@ function Counter() {
   const scores = game ? totals(game) : [];
   const finished = game ? isFinished(game) : false;
   const winning = game ? winners(game) : [];
+  const order = game
+    ? finished
+      ? standings(game)
+      : game.names.map((_, i) => i)
+    : [];
 
   function save(next: Game) {
     setGame(next);
@@ -103,7 +112,7 @@ function Counter() {
   }
 
   return (
-    <div className={styles.shell}>
+    <div className={cn(styles.shell, setup && styles.cover)}>
       <div className={styles.container}>
         <header className={styles.header}>
           <Link href="/boardgame-tools">← All tools</Link>
@@ -121,8 +130,9 @@ function Counter() {
         </header>
         {setup ? (
           <section className={styles.setup}>
+            <Gunslinger className={styles.gunslinger} />
             <h1 className={styles.title}>
-              Quick<span>stop</span>
+              Quick <span>stop</span>
             </h1>
             <form className={styles.panel} onSubmit={start}>
               <h2>Players</h2>
@@ -151,20 +161,23 @@ function Counter() {
                 onMove={(from, to) => setNames(moveItem(names, from, to))}
               >
                 {(i) => (
-                  <input
-                    aria-label={`Player ${i + 1} name`}
-                    value={names[i]}
-                    maxLength={24}
-                    autoComplete="off"
-                    placeholder={`Player ${i + 1}`}
-                    onChange={(event) =>
-                      setNames(
-                        names.map((value, j) =>
-                          j === i ? event.target.value : value,
-                        ),
-                      )
-                    }
-                  />
+                  <>
+                    <LetterCard name={names[i].trim() || `Player ${i + 1}`} />
+                    <input
+                      aria-label={`Player ${i + 1} name`}
+                      value={names[i]}
+                      maxLength={24}
+                      autoComplete="off"
+                      placeholder={`Player ${i + 1}`}
+                      onChange={(event) =>
+                        setNames(
+                          names.map((value, j) =>
+                            j === i ? event.target.value : value,
+                          ),
+                        )
+                      }
+                    />
+                  </>
                 )}
               </SortableList>
               {game && <p className={styles.hint}>This resets the scores.</p>}
@@ -205,25 +218,40 @@ function Counter() {
                   </p>
                 )}
                 <ul className={styles.players}>
-                  {game.names.map((name, i) => {
+                  {order.map((i) => {
+                    const name = game.names[i];
                     const points = game.draft[i];
                     return (
                       <li
                         key={i}
                         className={cn(winning.includes(i) && styles.winner)}
                       >
+                        <LetterCard
+                          name={name}
+                          out={!finished && points === 0}
+                          winner={winning.includes(i)}
+                        />
                         <div className={styles.playerInfo}>
                           <span className={styles.playerName}>{name}</span>
+                          {!!points && (
+                            <span className={styles.nextTotal}>
+                              <ArrowRight size={14} aria-hidden="true" />
+                              <span className={styles.srOnly}>New total </span>
+                              {scores[i] + points}
+                            </span>
+                          )}
                           <span className={styles.total}>
                             {scores[i]}
                             <small> / {TARGET}</small>
                           </span>
                           <div className={styles.track} aria-hidden="true">
                             <i
+                              className={styles.pending}
                               style={{
-                                width: `${Math.min(100, (scores[i] / TARGET) * 100)}%`,
+                                width: progress(scores[i] + (points ?? 0)),
                               }}
                             />
+                            <i style={{ width: progress(scores[i]) }} />
                           </div>
                         </div>
                         {!finished && (
@@ -235,8 +263,8 @@ function Counter() {
                             <button
                               type="button"
                               className={cn(
-                                styles.out,
-                                points === 0 && styles.outActive,
+                                styles.zeroButton,
+                                points === 0 && styles.zeroActive,
                               )}
                               aria-pressed={points === 0}
                               onClick={() =>
@@ -249,9 +277,7 @@ function Counter() {
                               type="button"
                               aria-label="Remove one point"
                               disabled={!points}
-                              onClick={() =>
-                                save(setDraft(game, i, points! - 1))
-                              }
+                              onClick={() => save(addPoints(game, i, -1))}
                             >
                               <Minus size={18} />
                             </button>
@@ -274,16 +300,29 @@ function Counter() {
                                   );
                               }}
                             />
-                            <button
-                              type="button"
-                              aria-label="Add one point"
-                              disabled={points === MAX_ROUND_POINTS}
-                              onClick={() =>
-                                save(setDraft(game, i, (points ?? 0) + 1))
-                              }
-                            >
-                              <Plus size={18} />
-                            </button>
+                            {[1, 2, 3].map((bolts) => (
+                              <button
+                                key={bolts}
+                                type="button"
+                                className={styles.bolts}
+                                aria-label={
+                                  bolts === 1
+                                    ? "Add 1 bolt"
+                                    : `Add ${bolts} bolts`
+                                }
+                                disabled={points === MAX_ROUND_POINTS}
+                                onClick={() => save(addPoints(game, i, bolts))}
+                              >
+                                {Array.from({ length: bolts }, (_, bolt) => (
+                                  <Zap
+                                    key={bolt}
+                                    size={14}
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                  />
+                                ))}
+                              </button>
+                            ))}
                           </div>
                         )}
                       </li>

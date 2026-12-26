@@ -1,10 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import {
+  addPoints,
   isFinished,
   newGame,
   parseGame,
   saveRound,
   setDraft,
+  standings,
   totals,
   undoRound,
   winners,
@@ -67,5 +69,15 @@ describe("take five scoring", () => {
       expect(() =>
         parseGame(JSON.stringify({ ...current, ...patch })),
       ).toThrow();
+  });
+  test("adds quick amounts to the draft within the allowed range", () => {
+    const five = addPoints(game(), 0, 5);
+    expect(five.draft[0]).toBe(5);
+    expect(addPoints(five, 0, 5).draft[0]).toBe(10);
+    expect(addPoints(five, 0, -9).draft[0]).toBe(0);
+    expect(addPoints(setDraft(five, 0, 170), 0, 5).draft[0]).toBe(171);
+  });
+  test("ranks players from lowest to highest total", () => {
+    expect(standings(play(game(), [9, 0, 4]))).toEqual([1, 2, 0]);
   });
 });
