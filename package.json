@@ -16,7 +16,6 @@
     "test:browser": "bun tools/test-right-on-track.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-separator": "1.2.3",
     "@radix-ui/react-slot": "1.5.3",
     "@tailwindcss/postcss": "4.3.5",
     "class-variance-authority": "0.7.1",
