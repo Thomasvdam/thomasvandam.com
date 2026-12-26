@@ -217,3 +217,7 @@
 .statsLink:hover { color: #fff; }
 .statsTable caption { text-align: left; padding: 12px; color: var(--soft); }
 .statsTable thead th { color: #fff; font-weight: 800; }
+.matchups button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.matchups button:hover { background: var(--line); }
+.matchups strong { overflow-wrap: anywhere; }
+.matchups span { color: var(--soft); font-size: 13px; white-space: nowrap; }
