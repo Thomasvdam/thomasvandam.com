@@ -1,0 +1,321 @@
+.page {
+  --wood: #6d4323;
+  --wood-dark: #4c2c15;
+  --paper: #f4ece0;
+  --shade: #e9dccd;
+  --line: #bd8c62;
+  --ink: #241a14;
+  color-scheme: light;
+  color: var(--ink);
+  font:
+    600 16px/1.3 var(--title),
+    sans-serif;
+  min-height: 100svh;
+  padding: clamp(24px, 5vh, 56px) 12px 56px;
+  isolation: isolate;
+}
+/* A fixed layer rather than background-attachment, which iOS ignores. */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #35586b url(/images/cascadia/lake.svg) center / cover no-repeat;
+}
+.page h1 {
+  width: fit-content;
+  margin: 0 auto 20px;
+  padding-left: 0.16em;
+  font-size: clamp(42px, 9vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(#fff 45%, #c3cdf0 85%) text;
+  filter: drop-shadow(0 2px 5px #0d3a6999);
+}
+.sheet {
+  width: calc(208px + var(--players) * 116px);
+  max-width: 100%;
+  margin: auto;
+}
+
+/* The printed pad: cream paper set in a dark timber frame. */
+.frame,
+.bar {
+  background:
+    repeating-linear-gradient(
+      91deg,
+      #0000 0 5px,
+      #3a1e0c38 6px 7px,
+      #0000 9px 14px,
+      #a66d3c2e 15px 17px
+    ),
+    var(--wood);
+  box-shadow:
+    inset 0 0 0 1px var(--wood-dark),
+    0 14px 34px #10231f88;
+}
+.frame {
+  padding: 16px;
+  border-radius: 3px;
+}
+.frame table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+.frame :is(th, td) {
+  position: relative;
+  height: 50px;
+  padding: 0;
+  background: var(--paper) padding-box;
+  border: solid var(--line);
+  border-width: 0 0 1px 1px;
+}
+.frame .heading {
+  width: 176px;
+  border-left: 0;
+  border-right: 2px solid var(--wood);
+}
+/* Transparent borders let the timber show through as rails. */
+.frame tbody tr:first-child > * {
+  border-top: 12px solid #0000;
+  height: 62px;
+}
+.frame thead + tbody tr:first-child > * {
+  border-top: 2px solid var(--wood);
+  height: 52px;
+}
+.frame :is(thead, .subtotal) > *,
+.frame thead th {
+  background-color: var(--shade);
+}
+.frame tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.frame .total > * {
+  background-color: #bfcdbd;
+}
+.heading div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 12px;
+  font-size: 15px;
+  text-align: left;
+}
+.heading svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+.frame :is(input, output) {
+  font:
+    24px/1 var(--hand),
+    cursive;
+  color: var(--ink);
+}
+.frame td {
+  text-align: center;
+}
+.frame input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+.frame thead input {
+  font-size: 20px;
+}
+.frame thead input::placeholder {
+  color: #7a6350;
+  opacity: 1;
+}
+.habitat td {
+  background-image: linear-gradient(
+    to bottom right,
+    #0000 calc(50% - 0.7px),
+    #75685a calc(50% - 0.7px) calc(50% + 0.7px),
+    #0000 calc(50% + 0.7px)
+  );
+}
+.frame .habitat input {
+  padding: 0 42% 12px 0;
+}
+.habitat output {
+  position: absolute;
+  right: 14%;
+  bottom: 5px;
+  font-size: 20px;
+  pointer-events: none;
+}
+.frame .total output {
+  display: inline-grid;
+  place-items: center;
+  min-width: 58px;
+  height: 38px;
+  padding: 0 8px;
+  font-size: 28px;
+}
+.frame [data-winner] output {
+  border-radius: 20px;
+  background: #1d7f69;
+  color: #fff;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.rank {
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 10px 22px 7px;
+  border-radius: 3px;
+  background: var(--wood);
+  color: #fdf4e3;
+  font-size: 20px;
+}
+.rank:empty {
+  visibility: hidden;
+}
+
+.bar,
+.bar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.bar {
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  color: #fdf4e3;
+}
+.bar span {
+  min-width: 72px;
+  text-align: center;
+}
+.page button {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.page button svg {
+  flex: none;
+}
+.page button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.page button:focus-visible {
+  outline: 3px solid #f6c916;
+  outline-offset: -3px;
+}
+.frame input:focus {
+  outline: 3px solid #1487c4;
+  outline-offset: -3px;
+}
+.page dialog {
+  width: min(380px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 10px solid var(--wood);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.page dialog::backdrop {
+  background: #0f2a2fb0;
+}
+.page dialog form {
+  padding: 22px;
+}
+.page dialog h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+.page dialog p {
+  margin: 8px 0 20px;
+}
+.page dialog form div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.page .primary {
+  padding: 0 18px;
+  background: #1d5a30;
+  color: #fff;
+}
+@media (hover: hover) {
+  .bar button:enabled:hover {
+    background: #ffffff24;
+  }
+  .page dialog button:not(.primary):hover {
+    background: var(--shade);
+  }
+  .page .primary:hover {
+    background: #26723e;
+  }
+}
+@media (max-width: 720px) {
+  .page {
+    padding: 22px 8px 32px;
+  }
+  .page h1 {
+    margin-bottom: 14px;
+  }
+  .sheet {
+    width: min(100%, 460px);
+  }
+  .frame {
+    padding: 9px;
+  }
+  .frame .heading {
+    width: 54px;
+  }
+  .heading div {
+    justify-content: center;
+    padding: 0;
+  }
+  .heading svg {
+    width: 38px;
+    height: 38px;
+  }
+  /* Icons only, like the printed pad. */
+  .heading span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .frame thead input {
+    font-size: 17px;
+    padding: 0 2px;
+  }
+  .frame .total output {
+    min-width: 50px;
+    padding: 0 4px;
+  }
+}
