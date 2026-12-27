@@ -392,6 +392,9 @@
 .harmonies { background: #fae7bc url(/images/harmonies/valley.webp) center / 100% 100% no-repeat; color: #104848; }
 .cover.harmonies h3 { font: bold small-caps clamp(28px, 3.2vw, 46px)/1.1 Georgia, serif; text-transform: none; text-align: center; margin-top: 12px; }
 .harmonies .coverBottom { bottom: 0; left: 0; right: 0; padding: 10px 25px; background: #155656; color: #fff8e7; }
+.cascadia { background: #35586b url(/images/cascadia/lake.svg) center / cover no-repeat; color: #fff; }
+.cover.cascadia h3 { font: 700 clamp(26px, 3vw, 42px)/1.1 "Century Gothic", Futura, sans-serif; letter-spacing: .12em; text-align: center; text-shadow: 0 2px 6px #0d3a69; margin-top: 12px; }
+.cascadia .coverBottom { bottom: 0; left: 0; right: 0; padding: 10px 25px; background: #6d4323; color: #fdf4e3; }
 .faraway { background: #f7f5f1; color: #3b2142; }
 .faraway .coverBottom { bottom: 0; left: 0; right: 0; padding: 10px 25px; background: #b84312; color: #fff; }
 .farawayArt { position: absolute; right: -14px; bottom: 34px; width: min(78%, 330px); }
