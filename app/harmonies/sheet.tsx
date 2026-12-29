@@ -310,7 +310,8 @@ function ScoreCard({
       {key === "Nature’s Spirit" && <Sparkles size={15} aria-hidden />}
       <input
         aria-label={`${name}, ${label}`}
-        // Without inputMode, iOS shows a number keyboard that has a return key.
+        // iOS shows its digits-only keypad for this; Safari adds prev/next/done above it.
+        inputMode="numeric"
         type="number"
         min={0}
         max={999}

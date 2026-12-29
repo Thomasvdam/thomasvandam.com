@@ -101,7 +101,8 @@ function Pad() {
               <input
                 aria-label={`${name(i)}, ${category}`}
                 data-column={i}
-                // Without inputMode, iOS shows a number keyboard that has a return key.
+                // iOS shows its digits-only keypad for this; Safari adds prev/next/done above it.
+                inputMode="numeric"
                 type="number"
                 min={0}
                 max={999}
