@@ -229,6 +229,12 @@
   min-height: 40px;
   font-size: 20px;
   padding: 2px 18px;
+  appearance: textfield;
+}
+.page .slot input::-webkit-inner-spin-button,
+.page .slot input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
 }
 .sum,
 .total {
