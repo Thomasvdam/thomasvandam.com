@@ -46,7 +46,9 @@ function moveInColumn(event: KeyboardEvent<HTMLInputElement>) {
       .closest("table")!
       .querySelectorAll<HTMLInputElement>("input"),
   ].sort((a, b) => Number(a.dataset.column) - Number(b.dataset.column));
-  boxes[boxes.indexOf(event.currentTarget) + step]?.focus();
+  const next = boxes[boxes.indexOf(event.currentTarget) + step];
+  if (next) next.focus();
+  else if (event.key === "Enter") event.currentTarget.blur();
 }
 
 function Pad() {
@@ -99,11 +101,21 @@ function Pad() {
               <input
                 aria-label={`${name(i)}, ${category}`}
                 data-column={i}
-                inputMode="numeric"
-                enterKeyHint="next"
+                // Without inputMode, iOS shows a number keyboard that has a return key.
+                type="number"
+                min={0}
+                max={999}
+                enterKeyHint={
+                  category === "Nature tokens" && i === count - 1
+                    ? "done"
+                    : "next"
+                }
                 autoComplete="off"
                 value={player.scores[category] ?? ""}
                 onFocus={(e) => e.target.select()}
+                onBeforeInput={(e) => {
+                  if (/\D/.test(e.data)) e.preventDefault();
+                }}
                 onKeyDown={moveInColumn}
                 onChange={(e) => write(i, category, e.target.value)}
               />
