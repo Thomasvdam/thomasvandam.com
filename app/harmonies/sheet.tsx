@@ -310,17 +310,25 @@ function ScoreCard({
       {key === "Nature’s Spirit" && <Sparkles size={15} aria-hidden />}
       <input
         aria-label={`${name}, ${label}`}
-        inputMode="numeric"
-        enterKeyHint="next"
+        // Without inputMode, iOS shows a number keyboard that has a return key.
+        type="number"
+        min={0}
+        max={999}
+        enterKeyHint={key === "Nature’s Spirit" ? "done" : "next"}
         autoComplete="off"
         value={player.scores[key]?.[index] ?? ""}
         onFocus={(e) => e.target.select()}
+        onBeforeInput={(e) => {
+          if (/\D/.test(e.data)) e.preventDefault();
+        }}
         onKeyDown={(e) => {
           if (e.key !== "Enter") return;
-          e.currentTarget
+          e.preventDefault();
+          const next = e.currentTarget
             .closest("label")
-            ?.nextElementSibling?.querySelector("input")
-            ?.focus();
+            ?.nextElementSibling?.querySelector("input");
+          if (next) next.focus();
+          else e.currentTarget.blur();
         }}
         onChange={(e) => {
           const text = e.target.value;
