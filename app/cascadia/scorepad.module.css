@@ -132,6 +132,12 @@
   background: none;
   text-align: center;
   text-overflow: ellipsis;
+  appearance: textfield;
+}
+.frame input::-webkit-inner-spin-button,
+.frame input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
 }
 .frame thead input {
   font-size: 20px;
