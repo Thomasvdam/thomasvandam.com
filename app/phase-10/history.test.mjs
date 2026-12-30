@@ -5,7 +5,7 @@ import { newGame, saveRound, undoRound } from "./model.ts";
 function completedGame(names, winner) {
 	let game = newGame(names, 0);
 	for (let i = 0; i < 10; i++) {
-		const draft = names.map((_, seat) => (winner === null || seat === winner ? { points: 0, completed: true } : { points: 5, completed: i < 8 }));
+		const draft = names.map((_, seat) => (winner === null || seat === winner ? { points: 0, completed: true } : i < 8 ? { points: 5, completed: true } : { points: 50, completed: false }));
 		game = saveRound({ ...game, draft });
 	}
 	return game;
@@ -43,7 +43,7 @@ test("a legacy final game counts once across reload, undo, replay, and replaceme
 		winner: 0,
 		players: [
 			{ points: 0, phases: 10 },
-			{ points: 50, phases: 8 },
+			{ points: 140, phases: 8 },
 		],
 	});
 });
@@ -71,7 +71,7 @@ test("stats follow names across seat changes and exclude unfinished, unresolved,
 				streak: 0,
 				bestStreak: 2,
 				winRate: 0.5,
-				averagePoints: 12.5,
+				averagePoints: 35,
 				averagePhases: 9.5,
 			},
 			{
@@ -81,7 +81,7 @@ test("stats follow names across seat changes and exclude unfinished, unresolved,
 				streak: 2,
 				bestStreak: 2,
 				winRate: 0.5,
-				averagePoints: 25,
+				averagePoints: 70,
 				averagePhases: 9,
 			},
 		],
@@ -121,7 +121,7 @@ test("old seat results keep their names and scores through opponent changes and 
 			{
 				games: 2,
 				players: [
-					{ name: "A", wins: 0, averagePoints: 70, averagePhases: 7.5 },
+					{ name: "A", wins: 0, averagePoints: 115, averagePhases: 7.5 },
 					{
 						name: "B",
 						wins: 2,

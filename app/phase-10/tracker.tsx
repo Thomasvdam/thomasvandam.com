@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SortableList } from "@/components/ui/sortable-list";
 import { moveItem, movedIndex } from "@/lib/move-item";
 import { cn } from "@/lib/utils";
-import { PHASES, finalists, gameWinner, newGame, nextGameStarter, saveRound, standings, undoRound, type Game } from "./model";
+import { PHASES, finalists, gameWinner, newGame, nextGameStarter, passesPhase, saveRound, standings, undoRound, type Game } from "./model";
 import { readTable, updateTable, writeTable } from "./history";
 import styles from "./tracker.module.css";
 
@@ -26,7 +26,7 @@ function restoreTable() {
 
 export function PhaseTracker() {
 	const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
-	return hydrated ? <Tracker /> : <div className={styles.shell}><p className={styles.loading}>Getting the table ready…</p></div>;
+	return hydrated ? <Tracker /> : <div className={styles.shell}><p className={styles.loading}>Loading…</p></div>;
 }
 
 function Tracker() {
@@ -88,6 +88,10 @@ function Tracker() {
 		setNotice("");
 	}
 
+	function updatePoints(index: number, points: number) {
+		updateEntry(index, { points, completed: passesPhase(points) });
+	}
+
 	function finishRound() {
 		if (!game) return;
 		try {
@@ -111,7 +115,7 @@ function Tracker() {
 
 				{!game ? (
 					<section className={styles.setup} aria-labelledby="setup-heading">
-						<h1 id="setup-heading">Phase 10<br /><span>scorekeeper.</span></h1>
+						<h1 id="setup-heading">New game</h1>
 						<form onSubmit={event => { event.preventDefault(); try { setGame(newGame(names, firstStarter)); setError(""); setNotice(""); window.scrollTo({ top: 0 }); } catch (cause) { setError((cause as Error).message); } }} className={styles.setupPanel}>
 							<div className={styles.panelHeading}><h2>Who’s playing?</h2><span>{names.length} / 6</span></div>
 							<p className={styles.hint}>Add 2–6 players clockwise around the table.</p>
@@ -134,7 +138,7 @@ function Tracker() {
 				) : (
 					<>
 						<section className={styles.roundHeader} aria-labelledby="round-heading">
-							<div><h1 id="round-heading" tabIndex={-1} ref={roundHeading}>{finishers.length ? "Game complete" : `Round ${game.rounds.length + 1}`}<span className={styles.period}>{finishers.length ? "" : "."}</span></h1></div>
+							<div><h1 id="round-heading" tabIndex={-1} ref={roundHeading}>{finishers.length ? "Game complete" : `Round ${game.rounds.length + 1}`}</h1></div>
 							<Button variant="ghost" className={styles.quietButton} onClick={() => setConfirmNew(true)}>New game</Button>
 						</section>
 
@@ -147,12 +151,12 @@ function Tracker() {
 							{players.map((player, index) => <section key={index} className={cn(styles.player, styles[`color${index}`], game.draft[index].completed && styles.completed)} aria-label={`${player.name}, player ${index + 1}`}>
 								<div className={styles.playerTop}><div className={styles.playerName}><span className={styles.dot} /><h2>{player.name}</h2>{!finishers.length && index === starter && <span className={styles.firstBadge}>STARTS</span>}</div><div className={styles.total}><strong>{player.score}</strong><span>PTS</span></div></div>
 								<div className={styles.phaseRow}><div className={styles.phaseNumber}><span>PHASE</span><strong>{player.phase.toString().padStart(2, "0")}</strong></div><div className={styles.phaseGoal}><p>{player.completed === 10 ? "All ten completed" : PHASES[player.phase - 1]}</p><div className={styles.progress} aria-label={`${player.completed} of 10 phases completed`}>{PHASES.map((_, step) => <span key={step} className={step < player.completed ? styles.filled : ""} />)}</div></div></div>
-								{!finishers.length && <><Button variant="outline" aria-pressed={game.draft[index].completed} className={cn(styles.phaseToggle, game.draft[index].completed && styles.phaseDone)} onClick={() => updateEntry(index, { completed: !game.draft[index].completed })}><Check />{game.draft[index].completed ? "Phase complete" : "Mark phase complete"}</Button>
-								{scoring && <div className={styles.scorer}><div className={styles.roundScore}><span>Round points</span><div><Button variant="ghost" className={styles.iconButton} aria-label={`Subtract 5 points from ${player.name}`} disabled={game.draft[index].points === 0} onClick={() => updateEntry(index, { points: Math.max(0, game.draft[index].points - 5) })}><Minus /></Button><output aria-label={`${player.name} round points`} aria-live="polite">+{game.draft[index].points}</output><Button variant="ghost" className={styles.iconButton} aria-label={`Reset ${player.name} round points`} disabled={game.draft[index].points === 0} onClick={() => updateEntry(index, { points: 0 })}><RotateCcw /></Button></div></div><div className={styles.pointButtons}>{VALUES.map(value => <Button key={value.points} variant="secondary" aria-label={`Add ${value.points} points to ${player.name}`} disabled={game.draft[index].points + value.points > 250} className={styles.pointButton} onClick={() => updateEntry(index, { points: game.draft[index].points + value.points })}><strong>+{value.points}</strong><span>{value.label}</span></Button>)}</div></div>}</>}
+								{!finishers.length && <><Button variant="outline" disabled={game.draft[index].points > 0 && game.draft[index].completed === passesPhase(game.draft[index].points)} aria-pressed={game.draft[index].completed} className={cn(styles.phaseToggle, game.draft[index].completed && styles.phaseDone)} onClick={() => updateEntry(index, { completed: !game.draft[index].completed })}><Check />{game.draft[index].completed ? "Phase complete" : "Mark phase complete"}</Button>
+								{scoring && <div className={styles.scorer}><div className={styles.roundScore}><span>Round points</span><div><Button variant="ghost" className={styles.iconButton} aria-label={`Subtract 5 points from ${player.name}`} disabled={game.draft[index].points === 0} onClick={() => updatePoints(index, Math.max(0, game.draft[index].points - 5))}><Minus /></Button><output aria-label={`${player.name} round points`} aria-live="polite">+{game.draft[index].points}</output><Button variant="ghost" className={styles.iconButton} aria-label={`Reset ${player.name} round points`} disabled={game.draft[index].points === 0} onClick={() => updatePoints(index, 0)}><RotateCcw /></Button></div></div><div className={styles.pointButtons}>{VALUES.map(value => <Button key={value.points} variant="secondary" aria-label={`Add ${value.points} points to ${player.name}`} disabled={game.draft[index].points + value.points > 250} className={styles.pointButton} onClick={() => updatePoints(index, game.draft[index].points + value.points)}><strong>+{value.points}</strong><span>{value.label}</span></Button>)}</div></div>}</>}
 							</section>)}
 						</div>
 
-						{!finishers.length && <div className={styles.roundAction}>{scoring && <p>Count cards still in hand. The player who went out scores 0.</p>}{error && <p role="alert" className={styles.error}>{error}</p>}<Button className={styles.primary} onClick={() => scoring ? finishRound() : setScoring(true)}>{scoring ? "Save round & move on" : "Score this round"}<ArrowRight /></Button>{scoring && <Button variant="ghost" className={styles.quietButton} onClick={() => { setScoring(false); setError(""); }}>Back to the table</Button>}</div>}
+						{!finishers.length && <div className={styles.roundAction}>{error && <p role="alert" className={styles.error}>{error}</p>}<Button className={styles.primary} onClick={() => scoring ? finishRound() : setScoring(true)}>{scoring ? "Save round" : "Score this round"}<ArrowRight /></Button>{scoring && <Button variant="ghost" className={styles.quietButton} onClick={() => { setScoring(false); setError(""); }}>Back to the table</Button>}</div>}
 
 						<div className={styles.utilities}><Button variant="ghost" className={styles.quietButton} disabled={!game.rounds.length} onClick={() => { setGame(undoRound(game)); setScoring(true); setError(""); setNotice("Last round reopened. Adjust the scores, then save it again."); }}><RotateCcw /> Undo last round</Button><Button variant="ghost" aria-pressed={awake} className={styles.quietButton} onClick={() => { setAwake(!awake); setNotice(""); }}><span className={cn(styles.awakeDot, awake && styles.awakeActive)} />{awake ? "Screen stays on" : "Keep screen on"}</Button></div>
 
@@ -161,8 +165,8 @@ function Tracker() {
 				)}
 				{storageNotice && <p role="alert" className={styles.error}>{storageNotice}</p>}
 				<p role="status" className={styles.notice}>{notice}</p>
-				<details className={styles.reference}><summary>Rules <ChevronDown size={18} /></summary><div className={styles.rules}><p>Complete your phase to move on next round. Didn’t make it? Try the same phase again. Points come from cards left in your hand.</p><div className={styles.scoringGuide}>{VALUES.map(value => <span key={value.points}>{value.label}<b>{value.points} pts</b></span>)}</div><ol>{PHASES.map((phase, i) => <li key={phase}><span>{i + 1}</span>{phase}</li>)}</ol><p>The first to finish phase 10 wins. If several finish in the same round, lowest total score wins. Equal scores? Those players replay phase 10; first out wins.</p><a href="https://service.mattel.com/instruction_sheets/w6792-0920.pdf" target="_blank" rel="noreferrer">Mattel’s full rules ↗</a></div></details>
-				<footer className={styles.footer}><span>Unofficial Phase 10 companion</span><Link className={styles.statsLink} href="/phase-10/stats">Two-player stats</Link></footer>
+				<details className={styles.reference}><summary>Rules <ChevronDown size={18} /></summary><div className={styles.rules}><p>Complete your phase to move to the next one; otherwise repeat it next round. Cards left in your hand score points. The player who goes out scores 0.</p><div className={styles.scoringGuide}>{VALUES.map(value => <span key={value.points}>{value.label}<b>{value.points} pts</b></span>)}</div><ol>{PHASES.map((phase, i) => <li key={phase}><span>{i + 1}</span>{phase}</li>)}</ol><p>The first to finish phase 10 wins. If several finish in the same round, lowest total score wins. Equal scores? Those players replay phase 10; first out wins.</p><a href="https://service.mattel.com/instruction_sheets/w6792-0920.pdf" target="_blank" rel="noreferrer">Mattel’s full rules ↗</a></div></details>
+				<footer className={styles.footer}><Link className={styles.statsLink} href="/phase-10/stats">Two-player stats</Link></footer>
 			</div>
 		</div>
 	);
