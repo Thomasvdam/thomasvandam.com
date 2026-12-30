@@ -13,6 +13,8 @@ export type Game = {
 	draft: Entry[];
 	tieWinner: number | null;
 };
+// Unfinished phases leave at least ten 5-point cards in hand.
+export const passesPhase = (points: number) => points < 50;
 export const blankRound = (count: number): Entry[] => Array.from({ length: count }, () => ({ points: 0, completed: false }));
 
 export function newGame(names: string[], firstStarter: number): Game {
@@ -53,6 +55,13 @@ export function roundError(entries: Entry[]): string | null {
 }
 
 export function saveRound(game: Game): Game {
+	const next = appendRound(game);
+	if (game.draft.some(entry => entry.completed !== passesPhase(entry.points))) throw new Error("Mark the phase complete under 50 points, and incomplete at 50 or more.");
+	return next;
+}
+
+// Saved games may contain rounds from before the 50-point rule was enforced.
+function appendRound(game: Game): Game {
 	if (finalists(game).length) throw new Error("This game has finished.");
 	if (game.draft.length !== game.names.length) throw new Error("Missing player scores.");
 	const error = roundError(game.draft);
@@ -72,7 +81,7 @@ export function parseGame(raw: string): Game {
 	const validEntries = (entries: unknown): entries is Entry[] => Array.isArray(entries) && entries.length === game.names.length && entries.every(entry => entry && typeof entry.completed === "boolean" && Number.isInteger(entry.points) && entry.points >= 0 && entry.points <= 250 && entry.points % 5 === 0);
 	for (const round of data.rounds) {
 		if (!validEntries(round)) throw new Error("Invalid saved round.");
-		game = saveRound({ ...game, draft: round });
+		game = appendRound({ ...game, draft: round });
 	}
 	if (!validEntries(data.draft)) throw new Error("Invalid unfinished round.");
 	if (data.tieWinner !== null && (!Number.isInteger(data.tieWinner) || finalists(game).length < 2 || !finalists(game).includes(data.tieWinner))) throw new Error("Invalid tie-break winner.");
